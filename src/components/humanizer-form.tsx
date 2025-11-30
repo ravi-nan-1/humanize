@@ -197,13 +197,12 @@ export function HumanizerForm() {
     const { setValue: setEmailValue } = emailForm;
 
     useEffect(() => {
-      setHumanizerValue('language', lang);
+        setHumanizerValue('language', lang, { shouldValidate: true });
     }, [lang, setHumanizerValue]);
 
     useEffect(() => {
-        setEmailValue('language', lang);
+        setEmailValue('language', lang, { shouldValidate: true });
     }, [lang, setEmailValue]);
-
   
     const onHumanizerSubmit = (values: HumanizerFormValues) => {
       startTransition(async () => {

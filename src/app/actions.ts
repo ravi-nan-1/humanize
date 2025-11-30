@@ -1,7 +1,7 @@
 
 'use server';
 
-import { humanizeText, type HumanizeTextInput } from '@/ai/flows/humanize-text';
+import { humanizeText } from '@/ai/flows/humanize-text';
 import { simplifyComplexText } from '@/ai/flows/simplify-complex-text';
 import { adjustTextTone } from '@/ai/flows/adjust-text-tone';
 import { writeEmail } from '@/ai/flows/write-email';
@@ -60,16 +60,22 @@ export async function humanizeAll(input: HumanizeAllInput) {
     const validatedInput = HumanizeTextInputSchema.parse(input);
 
     const [humanizeResult, simplifyResult, professionalResult] = await Promise.allSettled([
-      humanizeText(validatedInput),
+      humanizeText({ text: validatedInput.text, style: validatedInput.style }),
       simplifyComplexText({ text: validatedInput.text }),
       adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
     ]);
 
-    let humanized = humanizeResult.status === 'fulfilled' ? humanizeResult.value.humanizedVersion : '';
+    let humanized = humanizeResult.status === 'fulfilled' ? (humanizeResult.value?.humanizedVersion || '') : '';
     
-    // Fallback logic: if simplify or professional fail, use the humanized version.
-    let simplified = simplifyResult.status === 'fulfilled' ? simplifyResult.value.simplifiedText : humanized;
-    let professional = professionalResult.status === 'fulfilled' ? professionalResult.value.rewrittenText : humanized;
+    let simplified = humanized;
+    if (simplifyResult.status === 'fulfilled' && simplifyResult.value?.simplifiedText) {
+        simplified = simplifyResult.value.simplifiedText;
+    }
+
+    let professional = humanized;
+    if (professionalResult.status === 'fulfilled' && professionalResult.value?.rewrittenText) {
+        professional = professionalResult.value.rewrittenText;
+    }
     
     if (validatedInput.language && validatedInput.language !== 'en') {
         [humanized, simplified, professional] = await Promise.all([
