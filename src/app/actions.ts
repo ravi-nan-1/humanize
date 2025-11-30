@@ -46,7 +46,12 @@ async function safeTranslate(text: string | null | undefined, language: string):
     if (!text || !text.trim()) {
         return Promise.resolve({ translatedText: text || '' });
     }
-    return translateText({ text, language });
+    try {
+        return await translateText({ text, language });
+    } catch (e) {
+        console.error(`Translation failed for text:`, e);
+        return { translatedText: text }; // Return original text if translation fails
+    }
 }
 
 
@@ -60,9 +65,9 @@ export async function humanizeAll(input: HumanizeAllInput) {
       adjustTextTone({ text: validatedInput.text, tone: 'Professional' }).catch(e => { console.error("Error in adjustTextTone:", e); return null; })
     ]);
 
-    let humanized = humanizedResult?.humanizedVersion;
-    let simplified = simplifiedResult?.simplifiedText;
-    let professional = professionalResult?.rewrittenText;
+    let humanized = humanizedResult?.humanizedVersion || '';
+    let simplified = simplifiedResult?.simplifiedText || '';
+    let professional = professionalResult?.rewrittenText || '';
 
     if (validatedInput.language && validatedInput.language !== 'en') {
         const [translatedHumanized, translatedSimplified, translatedProfessional] = await Promise.all([
@@ -77,21 +82,26 @@ export async function humanizeAll(input: HumanizeAllInput) {
 
 
     return {
-      humanized: humanized || '',
-      simplified: simplified || '',
-      professional: professional || '',
+      humanized: humanized,
+      simplified: simplified,
+      professional: professional,
       error: null,
     };
   } catch (e) {
     console.error("Error in humanizeAll:", e);
     if (e instanceof z.ZodError) {
-        return { error: 'Invalid input provided. Please check the form and try again.' };
+        return { 
+            error: 'Invalid input provided. Please check the form and try again.',
+            humanized: '',
+            simplified: '',
+            professional: '',
+        };
     }
     return { 
         error: 'An unexpected error occurred while processing your request. Please try again later.',
-        humanized: null,
-        simplified: null,
-        professional: null,
+        humanized: '',
+        simplified: '',
+        professional: '',
     };
   }
 }
