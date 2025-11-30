@@ -32,7 +32,7 @@ export default function InfoPage() {
 
           <div>
              <h2 className="font-headline text-center text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              AI Humanizer vs. ChatGPT
+              {t.comparisonTitle}
             </h2>
             <div className="mt-8 flow-root">
                 <div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
@@ -75,7 +75,7 @@ export default function InfoPage() {
           
            <div>
             <h2 className="font-headline text-center text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Frequently Asked Questions
+                {t.faqTitle}
             </h2>
              <div className="mt-8 grid gap-6 md:grid-cols-2">
                 {t.faqs.map((faq) => (

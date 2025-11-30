@@ -225,37 +225,37 @@ export const translations: Translations = {
         about: {
             title: "About AI Humanizer Pro",
             subtitle: "Your trusted partner for creating natural, human-like content with guaranteed originality and clarity.",
-            missionTitle: "Our Mission",
-            missionText: "To help you write content that is natural, human, and 100% original.",
-            achieveTitle: "What We Help You Achieve",
+            missionTitle: "Our Mission: Human-Like Text Generation",
+            missionText: "To help you rewrite AI content that is natural, authentic, and has a human writing style to bypass AI detection.",
+            achieveTitle: "Achieve Undetectable, Human-Style Writing",
             features: [
                 'Humanize AI-generated text to sound natural.',
                 'Rewrite AI content with a human writing style.',
-                'Remove AI tone and robotic phrasing.',
-                'Bypass AI detection with undetectable writing.',
+                'Remove AI tone and robotic phrasing for natural language.',
+                'Bypass AI detection with our undetectable writing tool.',
                 'Improve writing clarity and adopt a personalized tone.',
                 'Use our human writing generator for authentic content.',
                 'Get help from a human editing assistant.',
                 'Convert AI text to human writing instantly.',
             ],
-            whatWeDoTitle: "What We Do",
+            whatWeDoTitle: "What Our AI Rewriter Does",
             whatWeDo: [
                 { title: 'AI Humanizer Tool', description: 'Our humanizer tool converts AI-generated text into writing with authentic, conversational writing and real human writing patterns.' },
                 { title: 'AI Text Rewriter', description: 'Our AI paraphraser detects copied patterns and structure similarity to produce a natural language rewrite.' },
                 { title: 'Human-Style Writing Converter', description: 'Produces human, professional, academic, or simplified rewrites with improved readability.' },
                 { title: 'SEO Rewriter', description: 'Optimizes content for search engines without losing meaning, using our text rewriter.' },
             ],
-            whyWeExistTitle: "Why We Exist",
-            whyWeExistSubtitle: "We created a solution that makes writing easier, more human, and more natural—instantly. We solve common struggles like:",
+            whyWeExistTitle: "Why We Built This Human Writing Generator",
+            whyWeExistSubtitle: "We created a solution to make AI text human—instantly. Our tool is for anyone struggling with:",
             whyWeExistItems: [
                 'AI detection tools flagging content.',
-                'Robotic AI tone that lacks emotion.',
+                'Robotic AI tone that lacks emotional language.',
                 'Overly perfect grammar and repetitive patterns.',
                 'Academic or professional originality requirements.',
                 'Content that needs a conversational, human expression.',
             ],
-            visionTitle: "Our Vision",
-            visionText: "To build the most reliable, secure, and advanced humanization & originality platform trusted worldwide.",
+            visionTitle: "Our Vision for the Future",
+            visionText: "To build the most reliable, secure, and advanced AI humanizer and originality platform trusted worldwide for natural language rewrites and content refinement.",
         },
         contact: {
             title: "Get in Touch",
@@ -278,21 +278,21 @@ export const translations: Translations = {
         },
         info: {
             title: "Turn AI text into natural human writing in one click.",
-            subtitle: "No prompts, no ChatGPT accounts, no complexity. Just paste, click, and get human-style content instantly.",
-            comparisonTitle: "AI Humanizer vs. ChatGPT",
-            comparisonHeaders: ["Feature", "AI Humanizer Pro", "ChatGPT"],
+            subtitle: "No prompts, no complex configurations. Just paste your content from AI writers like ChatGPT or Gemini, click, and get human-like text instantly.",
+            comparisonTitle: "AI Humanizer vs. Other AI Writers",
+            comparisonHeaders: ["Feature", "AI Humanizer Pro", "Standard AI Writers"],
             comparisonPoints: [
                 { feature: "Ease of Use", humanizer: "One-click human writing generator", chatGPT: "Requires prompt engineering" },
                 { feature: "Writing Style", humanizer: "Adds human expression and natural tone", chatGPT: "Structured sentences, predictable patterns" },
                 { feature: "AI Detection Bypass", humanizer: "Specifically designed as an anti-ai detector tool", chatGPT: "Often flagged as AI-generated" },
-                { feature: "Account Needed", humanizer: "Free AI humanizer tool, no account needed", chatGPT: "Requires an OpenAI account" },
+                { feature: "Account Needed", humanizer: "Free AI humanizer tool, no account needed", chatGPT: "Requires a user account" },
             ],
             faqTitle: "Frequently Asked Questions",
             faqs: [
                 { question: "How to humanize AI text?", answer: "Simply paste your robotic AI text into our tool, select your desired style (like 'Ultra Humanized'), and click the button. Our AI text humanizer will rewrite the content to sound natural and authentic." },
                 { question: "What is the best AI text humanizer online?", answer: "The best AI text humanizer is one that improves readability, adds human expression, and can rewrite text to avoid AI detection. Our tool is designed to do all three, making it a top choice." },
                 { question: "Can this tool help me bypass AI detectors?", answer: "Yes. Our anti-AI detector text rewriter is specifically designed to convert AI text to human writing, using patterns that are less likely to be flagged by common AI detectors." },
-                { question: "How do I make ChatGPT writing sound human?", answer: "You can use a specialized AI text rewriting tool like this one. It refines and rewrites AI-generated content to improve flow and tone, adding a more personalized and conversational feel that is common in human writing." }
+                { question: "How do I make AI writing sound human?", answer: "You can use a specialized AI text rewriting tool like this one. It refines and rewrites AI-generated content to improve flow and tone, adding a more personalized and conversational feel that is common in human writing." }
             ]
         },
         privacy: {
@@ -464,13 +464,13 @@ export const translations: Translations = {
         info: {
             title: "Convierta el texto de IA en escritura humana natural con un solo clic.",
             subtitle: "Sin indicaciones, sin cuentas de ChatGPT, sin complejidad. Simplemente pegue, haga clic y obtenga contenido de estilo humano al instante.",
-            comparisonTitle: "AI Humanizer frente a ChatGPT",
-            comparisonHeaders: ["Característica", "AI Humanizer Pro", "ChatGPT"],
+            comparisonTitle: "AI Humanizer frente a Otros Escritores de IA",
+            comparisonHeaders: ["Característica", "AI Humanizer Pro", "Escritores de IA Estándar"],
             comparisonPoints: [
                 { feature: "Facilidad de Uso", humanizer: "Conversión con un solo clic", chatGPT: "Requiere ingeniería de prompts" },
                 { feature: "Estilo de Escritura", humanizer: "Añade imperfecciones humanas y flujo natural", chatGPT: "Frases estructuradas, patrones predecibles" },
                 { feature: "Detección de IA", humanizer: "Diseñado específicamente para eludir los detectores", chatGPT: "Aún puede ser marcado como generado por IA" },
-                { feature: "Cuenta Necesaria", humanizer: "No se requiere cuenta", chatGPT: "Requiere una cuenta de OpenAI" },
+                { feature: "Cuenta Necesaria", humanizer: "No se requiere cuenta", chatGPT: "Requiere una cuenta de usuario" },
             ],
             faqTitle: "Preguntas Frecuentes",
             faqs: [
@@ -649,13 +649,13 @@ export const translations: Translations = {
         info: {
             title: "Transformez le texte de l\'IA en écriture humaine naturelle en un clic.",
             subtitle: "Pas de prompts, pas de comptes ChatGPT, pas de complexité. Il suffit de coller, de cliquer et d\'obtenir instantanément un contenu de style humain.",
-            comparisonTitle: "AI Humanizer vs. ChatGPT",
-            comparisonHeaders: ["Fonctionnalité", "AI Humanizer Pro", "ChatGPT"],
+            comparisonTitle: "AI Humanizer vs. Autres Écrivains IA",
+            comparisonHeaders: ["Fonctionnalité", "AI Humanizer Pro", "Écrivains IA Standards"],
             comparisonPoints: [
                 { feature: "Facilité d'utilisation", humanizer: "Conversion en un clic", chatGPT: "Nécessite une ingénierie de prompt" },
                 { feature: "Style d'écriture", humanizer: "Ajoute des imperfections humaines et un flux naturel", chatGPT: "Phrases structurées, modèles prévisibles" },
                 { feature: "Détection de l'IA", humanizer: "Spécialement conçu pour contourner les détecteurs", chatGPT: "Peut toujours être signalé comme généré par l'IA" },
-                { feature: "Compte requis", humanizer: "Aucun compte requis", chatGPT: "Nécessite un compte OpenAI" },
+                { feature: "Compte requis", humanizer: "Aucun compte requis", chatGPT: "Nécessite un compte utilisateur" },
             ],
             faqTitle: "Questions Fréquemment Posées",
             faqs: [
@@ -834,13 +834,13 @@ export const translations: Translations = {
         info: {
             title: "Verwandeln Sie KI-Text mit einem Klick in natürliches menschliches Schreiben.",
             subtitle: "Keine Prompts, keine ChatGPT-Konten, keine Komplexität. Einfach einfügen, klicken und sofort menschenähnliche Inhalte erhalten.",
-            comparisonTitle: "AI Humanizer vs. ChatGPT",
-            comparisonHeaders: ["Funktion", "AI Humanizer Pro", "ChatGPT"],
+            comparisonTitle: "AI Humanizer vs. Andere KI-Autoren",
+            comparisonHeaders: ["Funktion", "AI Humanizer Pro", "Standard KI-Autoren"],
             comparisonPoints: [
                 { feature: "Benutzerfreundlichkeit", humanizer: "Ein-Klick-Konvertierung", chatGPT: "Erfordert Prompt-Engineering" },
                 { feature: "Schreibstil", humanizer: "Fügt menschliche Unvollkommenheiten und natürlichen Fluss hinzu", chatGPT: "Strukturierte Sätze, vorhersagbare Muster" },
                 { feature: "KI-Erkennung", humanizer: "Speziell entwickelt, um Detektoren zu umgehen", chatGPT: "Kann immer noch als KI-generiert markiert werden" },
-                { feature: "Konto erforderlich", humanizer: "Kein Konto erforderlich", chatGPT: "Erfordert ein OpenAI-Konto" },
+                { feature: "Konto erforderlich", humanizer: "Kein Konto erforderlich", chatGPT: "Erfordert ein Benutzerkonto" },
             ],
             faqTitle: "Häufig gestellte Fragen",
             faqs: [
@@ -1019,13 +1019,13 @@ export const translations: Translations = {
         info: {
             title: "一键将 AI 文本转换为自然的人类写作。",
             subtitle: "无需提示，无需 ChatGPT 帐户，没有复杂性。只需粘贴、点击，即可立即获得人类风格的内容。",
-            comparisonTitle: "AI Humanizer 与 ChatGPT",
-            comparisonHeaders: ["功能", "AI Humanizer Pro", "ChatGPT"],
+            comparisonTitle: "AI Humanizer 与 其他AI写手",
+            comparisonHeaders: ["功能", "AI Humanizer Pro", "标准AI写手"],
             comparisonPoints: [
                 { feature: "易用性", humanizer: "一键转换", chatGPT: "需要提示工程" },
                 { feature: "写作风格", humanizer: "增加人类的不完美和自然流畅感", chatGPT: "结构化句子，可预测模式" },
                 { feature: "AI 检测", humanizer: "专门设计用于绕过检测器", chatGPT: "仍可能被标记为 AI 生成" },
-                { feature: "需要帐户", humanizer: "无需帐户", chatGPT: "需要 OpenAI 帐户" },
+                { feature: "需要帐户", humanizer: "无需帐户", chatGPT: "需要用户帐户" },
             ],
             faqTitle: "常见问题",
             faqs: [
@@ -1204,13 +1204,13 @@ export const translations: Translations = {
         info: {
             title: "एक क्लिक में एआई टेक्स्ट को प्राकृतिक मानव लेखन में बदलें।",
             subtitle: "कोई संकेत नहीं, कोई चैटजीपीटी खाता नहीं, कोई जटिलता नहीं। बस पेस्ट करें, क्लिक करें, और तुरंत मानव-शैली की सामग्री प्राप्त करें।",
-            comparisonTitle: "एआई ह्यूमनाइज़र बनाम चैटजीपीटी",
-            comparisonHeaders: ["सुविधा", "एआई ह्यूमनाइज़र प्रो", "चैटजीपीटी"],
+            comparisonTitle: "एआई ह्यूमनाइज़र बनाम अन्य एआई लेखक",
+            comparisonHeaders: ["सुविधा", "एआई ह्यूमनाइज़र प्रो", "मानक एआई लेखक"],
             comparisonPoints: [
                 { feature: "उपयोग में आसानी", humanizer: "एक-क्लिक रूपांतरण", chatGPT: "संकेत इंजीनियरिंग की आवश्यकता है" },
                 { feature: "लेखन शैली", humanizer: "मानवीय खामियों और प्राकृतिक प्रवाह को जोड़ता है", chatGPT: "संरचित वाक्य, पूर्वानुमानित पैटर्न" },
                 { feature: "एआई डिटेक्शन", humanizer: "विशेष रूप से डिटेक्टरों को बायपास करने के लिए डिज़ाइन किया गया", chatGPT: "अभी भी एआई-जनित के रूप में चिह्नित किया जा सकता है" },
-                { feature: "खाता आवश्यक", humanizer: "कोई खाता आवश्यक नहीं", chatGPT: "एक ओपनएआई खाते की आवश्यकता है" },
+                { feature: "खाता आवश्यक", humanizer: "कोई खाता आवश्यक नहीं", chatGPT: "एक उपयोगकर्ता खाते की आवश्यकता है" },
             ],
             faqTitle: "अक्सर पूछे जाने वाले प्रश्न",
             faqs: [
