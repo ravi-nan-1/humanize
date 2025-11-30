@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition } from "react";
@@ -61,7 +62,7 @@ import {
   CopyPlus,
   SpellCheck,
   Smile,
-  SplitCells,
+  Split,
   Bot,
 } from "lucide-react";
 
@@ -101,6 +102,19 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
+const styleOptions = [
+    "Human Casual",
+    "Professional",
+    "Academic",
+    "Creative",
+    "Story-like",
+    "Ultra Humanized",
+    "SEO-friendly",
+    "Simple English",
+    "Kid-friendly",
+    "Expert tone",
+  ] as const;
+
 const extraFeatures = [
     { id: 'removeAITone', label: 'Remove AI Tone', icon: BrainCircuit },
     { id: 'creativeEnhancement', label: 'Creative Enhancement', icon: Sparkles },
@@ -109,7 +123,7 @@ const extraFeatures = [
     { id: 'seoRewrite', label: 'SEO Rewrite', icon: Globe },
     { id: 'grammarCheck', label: 'Grammar Check', icon: SpellCheck },
     { id: 'toneAdjustment', label: 'Tone Adjustment', icon: Smile },
-    { id: 'sentenceBySentence', label: 'Sentence-by-sentence Rewrite', icon: SplitCells },
+    { id: 'sentenceBySentence', label: 'Sentence-by-sentence Rewrite', icon: Split },
     { id: 'paraphrasedVersions', label: 'Paraphrased Versions', icon: Repeat },
     { id: 'multipleVariations', label: 'Multiple Variations', icon: CopyPlus },
 ] as const;
@@ -126,7 +140,10 @@ export function HumanizerForm() {
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: formSchema.parse({}),
+    defaultValues: {
+      text: " ".repeat(20),
+      ...formSchema.parse({ text: " ".repeat(20) })
+    },
   });
 
   const onSubmit = (values: FormValues) => {
@@ -216,7 +233,7 @@ export function HumanizerForm() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {formSchema.shape.style.options.map((style) => (
+                          {styleOptions.map((style) => (
                             <SelectItem key={style} value={style}>
                               {style}
                             </SelectItem>
