@@ -41,7 +41,7 @@ const humanizeTextPrompt = ai.definePrompt({
   name: 'humanizeTextPrompt',
   input: {schema: HumanizeTextInputSchema},
   output: {schema: HumanizeTextOutputSchema},
-  model: 'googleai/gemini-2.0-pro',
+  model: 'googleai/gemini-2.0-flash',
   prompt: `Rewrite the following text with a {{{style}}} tone.
 
 {{{text}}}`,
