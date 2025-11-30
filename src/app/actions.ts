@@ -65,27 +65,33 @@ export async function humanizeAll(input: HumanizeAllInput) {
       adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
     ]);
 
-    let humanized = '';
+    let humanized = validatedInput.text;
     if (humanizeResult.status === 'fulfilled' && humanizeResult.value?.humanizedVersion) {
         humanized = humanizeResult.value.humanizedVersion;
     } else {
-        console.error("Humanize text failed:", humanizeResult.reason);
-        // Fallback to original text if humanization fails, as it's the primary operation
-        humanized = validatedInput.text;
+        console.error("Humanize text failed:", humanizeResult.status === 'rejected' ? humanizeResult.reason : 'No text');
+        // If the primary humanization fails, we still return the original text for all fields, but with an error.
+        return { 
+            error: `Humanization failed: ${humanizeResult.status === 'rejected' ? humanizeResult.reason : 'Unknown error'}`,
+            humanized: input.text,
+            simplified: input.text,
+            professional: input.text,
+        };
     }
     
-    let simplified = humanized;
+    // Fallback logic: if a specific call fails, use the (successful) humanized version.
+    let simplified = humanizeResult.status === 'fulfilled' ? humanized : validatedInput.text;
     if (simplifyResult.status === 'fulfilled' && simplifyResult.value?.simplifiedText) {
         simplified = simplifyResult.value.simplifiedText;
     } else {
-        console.error("Simplify text failed:", simplifyResult.status === 'rejected' ? simplifyResult.reason : 'No text');
+        console.error("Simplify text failed, using fallback:", simplifyResult.status === 'rejected' ? simplifyResult.reason : 'No text');
     }
 
-    let professional = humanized;
+    let professional = humanizeResult.status === 'fulfilled' ? humanized : validatedInput.text;
     if (professionalResult.status === 'fulfilled' && professionalResult.value?.rewrittenText) {
         professional = professionalResult.value.rewrittenText;
     } else {
-        console.error("Professional tone adjustment failed:", professionalResult.status === 'rejected' ? professionalResult.reason : 'No text');
+        console.error("Professional tone adjustment failed, using fallback:", professionalResult.status === 'rejected' ? professionalResult.reason : 'No text');
     }
     
     if (validatedInput.language && validatedInput.language !== 'en') {
@@ -110,7 +116,7 @@ export async function humanizeAll(input: HumanizeAllInput) {
         : 'An unexpected error occurred while processing your request. Please try again later.';
     return { 
         error: errorMessage,
-        humanized: input.text, // Fallback to original text on error
+        humanized: input.text,
         simplified: input.text,
         professional: input.text,
     };

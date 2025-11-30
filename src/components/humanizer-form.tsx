@@ -216,7 +216,7 @@ export function HumanizerForm() {
             title: "An error occurred",
             description: result.error,
           });
-          setOutputs({ humanized: '', simplified: '', professional: '', email: '' });
+          setOutputs({ humanized: values.text, simplified: values.text, professional: values.text, email: '' });
         } else {
           setOutputs(prev => ({
             ...prev,
@@ -248,7 +248,7 @@ export function HumanizerForm() {
         });
       };
   
-    const activeContent = activeInputTab === 'email' ? outputs.email : outputs[activeOutputTab as keyof typeof outputs];
+    const activeContent = activeInputTab === 'email' ? outputs.email : outputs[activeOutputTab as keyof Omit<typeof outputs, 'email'>];
   
     const handleCopy = () => {
       if (!activeContent) return;
