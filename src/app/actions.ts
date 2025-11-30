@@ -1,0 +1,68 @@
+'use server';
+
+import { humanizeText, type HumanizeTextInput } from '@/ai/flows/humanize-text';
+import { simplifyComplexText } from '@/ai/flows/simplify-complex-text';
+import { adjustTextTone } from '@/ai/flows/adjust-text-tone';
+import { z } from 'zod';
+
+const HumanizeTextInputSchema = z.object({
+    text: z.string(),
+    style: z.enum([
+        'Human Casual',
+        'Professional',
+        'Academic',
+        'Creative',
+        'Story-like',
+        'Ultra Humanized',
+        'SEO-friendly',
+        'Simple English',
+        'Kid-friendly',
+        'Expert tone',
+    ]),
+    creativity: z.number().min(0).max(1),
+    tone: z.number().min(0).max(1),
+    length: z.enum(['same', 'shorter', 'longer']),
+    sentenceBySentence: z.boolean(),
+    grammarCheck: z.boolean(),
+    toneAdjustment: z.boolean(),
+    lengthAdjustment: z.boolean(),
+    removeAITone: z.boolean(),
+    creativeEnhancement: z.boolean(),
+    simplifyComplexText: z.boolean(),
+    professionalRewrite: z.boolean(),
+    seoRewrite: z.boolean(),
+    paraphrasedVersions: z.boolean(),
+    multipleVariations: z.boolean(),
+});
+
+type HumanizeAllInput = z.infer<typeof HumanizeTextInputSchema>;
+
+export async function humanizeAll(input: HumanizeAllInput) {
+  try {
+    const validatedInput = HumanizeTextInputSchema.parse(input);
+
+    const [humanizedResult, simplifiedResult, professionalResult] = await Promise.all([
+      humanizeText(validatedInput),
+      simplifyComplexText({ text: validatedInput.text }),
+      adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
+    ]);
+
+    return {
+      humanized: humanizedResult.humanizedVersion,
+      simplified: simplifiedResult.simplifiedText,
+      professional: professionalResult.rewrittenText,
+      error: null,
+    };
+  } catch (e) {
+    console.error(e);
+    if (e instanceof z.ZodError) {
+        return { error: 'Invalid input provided. Please check the form and try again.' };
+    }
+    return { 
+        error: 'An unexpected error occurred while processing your request. Please try again later.',
+        humanized: null,
+        simplified: null,
+        professional: null,
+    };
+  }
+}
