@@ -1,12 +1,14 @@
 
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { humanizeAll, writeEmailAction } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
+import { useSearchParams } from 'next/navigation';
+
 
 import { Button } from "@/components/ui/button";
 import {
@@ -154,6 +156,7 @@ const extraFeatures = [
 export function HumanizerForm() {
     const [isPending, startTransition] = useTransition();
     const { toast } = useToast();
+    const searchParams = useSearchParams();
     const [outputs, setOutputs] = useState({
       humanized: "",
       simplified: "",
@@ -162,6 +165,8 @@ export function HumanizerForm() {
     });
     const [activeOutputTab, setActiveOutputTab] = useState("humanized");
     const [activeFeatureTab, setActiveFeatureTab] = useState("humanizer");
+
+    const lang = searchParams.get('lang') || 'en';
   
     const humanizerForm = useForm<HumanizerFormValues>({
       resolver: zodResolver(humanizerFormSchema),
@@ -182,7 +187,7 @@ export function HumanizerForm() {
         seoRewrite: false,
         paraphrasedVersions: false,
         multipleVariations: false,
-        language: 'en',
+        language: lang,
       },
     });
 
@@ -192,9 +197,14 @@ export function HumanizerForm() {
             topic: "",
             recipient: "",
             tone: "Professional",
-            language: 'en',
+            language: lang,
         },
     });
+
+    useEffect(() => {
+        humanizerForm.setValue('language', lang);
+        emailForm.setValue('language', lang);
+    }, [lang, humanizerForm, emailForm]);
   
     const onHumanizerSubmit = (values: HumanizerFormValues) => {
       startTransition(async () => {
@@ -214,6 +224,7 @@ export function HumanizerForm() {
             simplified: result.simplified || "",
             professional: result.professional || "",
           }));
+          setActiveOutputTab('humanized');
         }
       });
     };
@@ -238,7 +249,7 @@ export function HumanizerForm() {
         });
       };
   
-    const activeContent = outputs[activeOutputTab as keyof typeof outputs] || "";
+    const activeContent = activeFeatureTab === 'email' ? outputs.email : outputs[activeOutputTab as keyof Omit<typeof outputs, 'email'>] || "";
   
     const handleCopy = () => {
       if (!activeContent) return;
@@ -390,32 +401,6 @@ export function HumanizerForm() {
                                     )}
                                     />
                                 </div>
-                                <FormField
-                                    control={humanizerForm.control}
-                                    name="language"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                        <FormLabel className="flex items-center gap-2"><Languages className="h-4 w-4" /> Language</FormLabel>
-                                        <Select
-                                            onValueChange={field.onChange}
-                                            defaultValue={field.value}
-                                        >
-                                            <FormControl>
-                                            <SelectTrigger>
-                                                <SelectValue placeholder="Select a language" />
-                                            </SelectTrigger>
-                                            </FormControl>
-                                            <SelectContent>
-                                            {languageOptions.map((lang) => (
-                                                <SelectItem key={lang.value} value={lang.value}>
-                                                {lang.label}
-                                                </SelectItem>
-                                            ))}
-                                            </SelectContent>
-                                        </Select>
-                                        </FormItem>
-                                    )}
-                                />
                                 <Accordion type="single" collapsible>
                                     <AccordionItem value="extra-features">
                                     <AccordionTrigger className="text-sm font-medium">
@@ -510,32 +495,6 @@ export function HumanizerForm() {
                                             </FormItem>
                                         )}
                                         />
-                                     <FormField
-                                        control={emailForm.control}
-                                        name="language"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                            <FormLabel className="flex items-center gap-2"><Languages className="h-4 w-4" /> Language</FormLabel>
-                                            <Select
-                                                onValueChange={field.onChange}
-                                                defaultValue={field.value}
-                                            >
-                                                <FormControl>
-                                                <SelectTrigger>
-                                                    <SelectValue placeholder="Select a language" />
-                                                </SelectTrigger>
-                                                </FormControl>
-                                                <SelectContent>
-                                                {languageOptions.map((lang) => (
-                                                    <SelectItem key={lang.value} value={lang.value}>
-                                                    {lang.label}
-                                                    </SelectItem>
-                                                ))}
-                                                </SelectContent>
-                                            </Select>
-                                            </FormItem>
-                                        )}
-                                    />
                                 </CardContent>
                                 <CardFooter>
                                     <Button type="submit" className="w-full" disabled={isPending}>
@@ -567,6 +526,7 @@ export function HumanizerForm() {
                 <CardContent>
                 {activeFeatureTab === 'humanizer' ? (
                     <Tabs
+                        value={activeOutputTab}
                         defaultValue="humanized"
                         className="w-full"
                         onValueChange={setActiveOutputTab}

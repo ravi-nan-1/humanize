@@ -45,7 +45,7 @@ export default function Header() {
       </div>
       <div className="flex items-center gap-2">
         <Languages className="h-5 w-5 text-muted-foreground" />
-        <Select onValueChange={handleLanguageChange} defaultValue={currentLang}>
+        <Select onValueChange={handleLanguageChange} value={currentLang}>
           <SelectTrigger className="w-[120px]">
             <SelectValue placeholder="Language" />
           </SelectTrigger>
