@@ -1,34 +1,17 @@
+
+'use client';
+
 import Header from '@/components/header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle } from 'lucide-react';
-
-const features = [
-  'Humanize AI-generated text',
-  'Rewrite content into natural human language',
-  'Remove AI writing patterns',
-  'Increase originality',
-  'Improve clarity and tone',
-  'Pass AI detection tools',
-  'Provide plagiarism & originality checks',
-  'Offer professional, simplified, and creative rewrites',
-];
-
-const whatWeDo = [
-    { title: 'AI Humanizer Tool', description: 'Converts AI-generated text into human-sounding writing with natural flow and variations.' },
-    { title: 'AI Plagiarism Checker', description: 'Detects copied patterns, paraphrasing, structure similarity, and originality issues.' },
-    { title: 'Rewrite & Paraphrasing Engine', description: 'Produces human, professional, academic, or simplified rewrites.' },
-    { title: 'SEO Rewriter', description: 'Optimizes content for search engines without losing meaning.' },
-];
-
-const whyWeExist = [
-    'AI detection tools',
-    'Robotic AI tone',
-    'Overly perfect grammar',
-    'Repetitive patterns',
-    'Academic or professional originality requirements',
-];
+import { useSearchParams } from 'next/navigation';
+import { translations } from '@/lib/translations';
 
 export default function AboutPage() {
+  const searchParams = useSearchParams();
+  const lang = searchParams.get('lang') || 'en';
+  const t = translations[lang]?.about || translations['en'].about;
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <Header />
@@ -36,28 +19,28 @@ export default function AboutPage() {
         <div className="mx-auto max-w-4xl space-y-12">
             <div className="text-center">
                 <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                    About AI Humanizer Pro
+                    {t.title}
                 </h1>
                 <p className="mt-4 text-lg text-muted-foreground">
-                    Your trusted partner for creating natural, human-like content with guaranteed originality and clarity.
+                    {t.subtitle}
                 </p>
             </div>
 
             <Card className="bg-card/50">
                 <CardHeader>
-                    <CardTitle className="font-headline text-3xl">Our Mission</CardTitle>
+                    <CardTitle className="font-headline text-3xl">{t.missionTitle}</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <blockquote className="border-l-4 border-primary pl-4 text-xl italic text-foreground">
-                        To help you write content that is natural, human, and 100% original.
+                        {t.missionText}
                     </blockquote>
                 </CardContent>
             </Card>
 
             <div className="space-y-6">
-                 <h2 className="font-headline text-3xl font-bold text-center">What We Help You Achieve</h2>
+                 <h2 className="font-headline text-3xl font-bold text-center">{t.achieveTitle}</h2>
                 <div className="grid gap-4 md:grid-cols-2">
-                    {features.map((feature, index) => (
+                    {t.features.map((feature, index) => (
                         <div key={index} className="flex items-start gap-3">
                             <CheckCircle className="h-6 w-6 flex-shrink-0 text-primary" />
                             <p className="text-muted-foreground">{feature}</p>
@@ -67,9 +50,9 @@ export default function AboutPage() {
             </div>
 
             <div className="space-y-6">
-                <h2 className="font-headline text-3xl font-bold text-center">What We Do</h2>
+                <h2 className="font-headline text-3xl font-bold text-center">{t.whatWeDoTitle}</h2>
                 <div className="grid gap-6 md:grid-cols-2">
-                    {whatWeDo.map((item) => (
+                    {t.whatWeDo.map((item) => (
                         <Card key={item.title}>
                             <CardHeader>
                                 <CardTitle>{item.title}</CardTitle>
@@ -83,10 +66,10 @@ export default function AboutPage() {
             </div>
 
             <div className="space-y-6">
-                <h2 className="font-headline text-3xl font-bold text-center">Why We Exist</h2>
-                 <p className="text-center text-muted-foreground">We created a solution that makes writing easier, more human, and more natural—instantly. We solve common struggles like:</p>
+                <h2 className="font-headline text-3xl font-bold text-center">{t.whyWeExistTitle}</h2>
+                 <p className="text-center text-muted-foreground">{t.whyWeExistSubtitle}</p>
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    {whyWeExist.map((item) => (
+                    {t.whyWeExistItems.map((item) => (
                         <Card key={item} className="p-4">
                             <p className="text-center font-medium">{item}</p>
                         </Card>
@@ -95,9 +78,9 @@ export default function AboutPage() {
             </div>
             
             <div className="text-center space-y-4">
-                <h2 className="font-headline text-3xl font-bold">Our Vision</h2>
+                <h2 className="font-headline text-3xl font-bold">{t.visionTitle}</h2>
                 <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                    To build the most reliable, secure, and advanced humanization & originality platform trusted worldwide.
+                    {t.visionText}
                 </p>
             </div>
         </div>
@@ -105,3 +88,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
+    

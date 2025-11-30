@@ -1,66 +1,19 @@
+
+'use client';
+
 import Header from '@/components/header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FileText, Database, Shield, Cookie, Users, Lock, Trash2, HelpCircle } from 'lucide-react';
+import { FileText, Shield, Lock, Cookie, Users, HelpCircle } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
+import { translations } from '@/lib/translations';
 
-const sections = [
-    { 
-        icon: FileText,
-        title: "Information We Collect",
-        points: [
-            "Text submitted for humanization or plagiarism checking.",
-            "Basic usage data like device information and browser type.",
-            "Optional information if you contact us (name, email).",
-            "⚠️ We do NOT store or save your content permanently."
-        ]
-    },
-    { 
-        icon: Shield,
-        title: "How We Use Your Information",
-        points: [
-            "To provide and improve our AI services.",
-            "To enhance user experience and prevent abuse.",
-            "To respond to support requests.",
-            "We never sell your data."
-        ]
-    },
-    { 
-        icon: Lock,
-        title: "Text & Document Processing",
-        points: [
-            "Your text is processed temporarily for the task.",
-            "It is not stored permanently or shared with third parties.",
-            "Content is automatically deleted after task completion."
-        ]
-    },
-     { 
-        icon: Cookie,
-        title: "Cookies",
-        points: [
-            "We use essential cookies for website functions.",
-            "Analytics cookies help us improve the user experience.",
-            "You may disable cookies in your browser anytime."
-        ]
-    },
-    { 
-        icon: Users,
-        title: "Third-Party Services",
-        points: [
-            "We may use Google Analytics, Firebase hosting, and payment gateways.",
-            "These services collect their own data under their respective privacy policies."
-        ]
-    },
-    { 
-        icon: HelpCircle,
-        title: "Your Rights",
-        points: [
-            "You can request data deletion or ask what data we hold.",
-            "You may opt out of analytics.",
-            "Contact us at support@all2ool.com for any requests."
-        ]
-    }
-];
+const sectionIcons = [FileText, Shield, Lock, Cookie, Users, HelpCircle];
 
 export default function PrivacyPage() {
+  const searchParams = useSearchParams();
+  const lang = searchParams.get('lang') || 'en';
+  const t = translations[lang]?.privacy || translations['en'].privacy;
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <Header />
@@ -68,18 +21,20 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-4xl space-y-12">
             <div className="text-center">
                 <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                    Privacy Policy
+                    {t.title}
                 </h1>
                 <p className="mt-4 text-lg text-muted-foreground">
-                    Last Updated: {new Date().getFullYear()}. Your privacy is our priority.
+                    {t.lastUpdated}: {new Date().getFullYear()}. {t.subtitle}
                 </p>
             </div>
 
             <div className="grid gap-8 md:grid-cols-2">
-                {sections.map((section) => (
+                {t.sections.map((section, sectionIndex) => {
+                    const Icon = sectionIcons[sectionIndex];
+                    return(
                     <Card key={section.title}>
                         <CardHeader className="flex-row items-center gap-4">
-                           <section.icon className="h-8 w-8 text-primary" />
+                           <Icon className="h-8 w-8 text-primary" />
                            <CardTitle>{section.title}</CardTitle>
                         </CardHeader>
                         <CardContent>
@@ -93,17 +48,16 @@ export default function PrivacyPage() {
                             </ul>
                         </CardContent>
                     </Card>
-                ))}
+                )})}
             </div>
 
             <Card className="bg-card/50">
                  <CardHeader>
-                    <CardTitle className="text-center font-headline text-2xl">Policy Changes</CardTitle>
+                    <CardTitle className="text-center font-headline text-2xl">{t.policyChangesTitle}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center text-muted-foreground">
                      <p>
-                        We may update this Privacy Policy occasionally. Continued use of
-                        our platform indicates acceptance of any changes.
+                        {t.policyChangesDesc}
                     </p>
                 </CardContent>
             </Card>
@@ -112,3 +66,5 @@ export default function PrivacyPage() {
     </div>
   );
 }
+
+    
