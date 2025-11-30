@@ -36,7 +36,7 @@ const prompt = ai.definePrompt({
   name: 'simplifyComplexTextPrompt',
   input: {schema: SimplifyComplexTextInputSchema},
   output: {schema: SimplifyComplexTextOutputSchema},
-  model: 'googleai/gemini-1.5-flash',
+  model: 'googleai/gemini-pro',
   prompt: `You are an expert in simplifying complex text. Your goal is to take the input text and rewrite it in a way that is easier to understand, while maintaining the original meaning.
 
 Original Text: {{{text}}}
