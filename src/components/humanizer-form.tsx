@@ -253,7 +253,7 @@ export function HumanizerForm() {
         if (result.error) {
           toast({
             variant: "destructive",
-            title: "An error occurred",
+            title: "Humanization failed",
             description: result.error,
           });
           const errorState = { humanized: values.text, simplified: values.text, professional: values.text, email: '' };
@@ -353,10 +353,13 @@ export function HumanizerForm() {
                                     name="text"
                                     render={({ field }) => (
                                     <FormItem className="flex flex-1 flex-col">
-                                        <FormLabel>{t.yourText}</FormLabel>
+                                        <FormLabel className="text-lg font-semibold">AI Text Humanizer</FormLabel>
+                                         <FormDescription className="mb-2">
+                                            Paste your AI-generated text below to rewrite it and make it sound human.
+                                        </FormDescription>
                                         <FormControl>
                                         <Textarea
-                                            placeholder={t.humanizerPlaceholder}
+                                            placeholder="Use this AI paraphraser to rewrite text like a human, convert AI text to human, and bypass AI detection..."
                                             className="flex-1 resize-none min-h-[150px]"
                                             {...field}
                                         />
@@ -575,7 +578,7 @@ export function HumanizerForm() {
                 <div className="flex-grow">
                     <CardTitle className="font-headline">{t.output.title}</CardTitle>
                     <CardDescription>
-                    {t.output.description}
+                    Your human-like text will be generated here.
                     </CardDescription>
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">

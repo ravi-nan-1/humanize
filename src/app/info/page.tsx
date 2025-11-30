@@ -23,16 +23,16 @@ export default function InfoPage() {
         <div className="mx-auto max-w-5xl space-y-16">
           <div className="text-center">
             <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-              {t.title}
+              Turn AI Text Into Human Writing in One Click
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-              {t.subtitle}
+              Our AI text humanizer requires no prompts or complex configurations. Just paste your content from ChatGPT or Gemini, click, and get human-like text instantly.
             </p>
           </div>
 
           <div>
              <h2 className="font-headline text-center text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {t.comparisonTitle}
+              AI Humanizer vs. ChatGPT
             </h2>
             <div className="mt-8 flow-root">
                 <div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
@@ -75,7 +75,7 @@ export default function InfoPage() {
           
            <div>
             <h2 className="font-headline text-center text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                {t.faqTitle}
+                Frequently Asked Questions
             </h2>
              <div className="mt-8 grid gap-6 md:grid-cols-2">
                 {t.faqs.map((faq) => (

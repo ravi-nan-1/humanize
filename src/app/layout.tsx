@@ -1,3 +1,4 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
@@ -9,26 +10,26 @@ const siteUrl = 'https://humanizer.all2ools.com';
 const ogImage = `${siteUrl}/og-image.png`;
 
 export const metadata: Metadata = {
-  title: 'AI Humanizer – Rewrite Text Like a Human | Free AI Text Humanizer',
-  description: 'AI Humanizer rewrites text in natural, human-sounding language. Remove AI tone, paraphrase text, rewrite professionally, simplify English, and make your content 100% human.',
+  title: 'AI Humanizer – Humanize AI Text to Sound Human | Free AI Text Humanizer',
+  description: 'Use the best AI humanizer to convert AI text to human-like writing. Our AI text rewriting tool makes AI content sound natural and helps bypass AI detection.',
   openGraph: {
     type: 'website',
     url: siteUrl,
-    title: 'AI Humanizer – Rewrite Any Text to Sound Natural',
-    description: 'Transform AI-looking text into natural human language. Rewrite, paraphrase, simplify, professional tone, remove AI patterns. Free & instant.',
+    title: 'AI Humanizer – Rewrite Any AI Text to Sound Natural & Authentic',
+    description: 'Transform robotic AI-generated content into natural human language. This AI paraphraser rewrites text to avoid AI detection, making your content 100% human.',
     images: [
       {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: 'AI Humanizer Pro',
+        alt: 'AI Humanizer Pro - Rewrite Text Like a Human',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Humanizer – Rewrite Any Text to Sound Natural',
-    description: 'Make text more human. Remove AI tone, paraphrase, rewrite professionally or simply. 100% natural output.',
+    title: 'AI Humanizer – Humanize ChatGPT & Gemini Text Instantly',
+    description: 'Make AI text human with our human writing generator. This undetectable writing tool improves clarity and removes AI tone for a natural, human writing style.',
     images: [ogImage],
   },
 };

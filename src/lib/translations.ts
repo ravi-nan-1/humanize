@@ -1,3 +1,4 @@
+
 'use client';
 
 type Translations = {
@@ -228,30 +229,30 @@ export const translations: Translations = {
             missionText: "To help you write content that is natural, human, and 100% original.",
             achieveTitle: "What We Help You Achieve",
             features: [
-                'Humanize AI-generated text',
-                'Rewrite content into natural human language',
-                'Remove AI writing patterns',
-                'Increase originality',
-                'Improve clarity and tone',
-                'Pass AI detection tools',
-                'Provide plagiarism & originality checks',
-                'Offer professional, simplified, and creative rewrites',
+                'Humanize AI-generated text to sound natural.',
+                'Rewrite AI content with a human writing style.',
+                'Remove AI tone and robotic phrasing.',
+                'Bypass AI detection with undetectable writing.',
+                'Improve writing clarity and adopt a personalized tone.',
+                'Use our human writing generator for authentic content.',
+                'Get help from a human editing assistant.',
+                'Convert AI text to human writing instantly.',
             ],
             whatWeDoTitle: "What We Do",
             whatWeDo: [
-                { title: 'AI Humanizer Tool', description: 'Converts AI-generated text into human-sounding writing with natural flow and variations.' },
-                { title: 'AI Plagiarism Checker', description: 'Detects copied patterns, paraphrasing, structure similarity, and originality issues.' },
-                { title: 'Rewrite & Paraphrasing Engine', description: 'Produces human, professional, academic, or simplified rewrites.' },
-                { title: 'SEO Rewriter', description: 'Optimizes content for search engines without losing meaning.' },
+                { title: 'AI Humanizer Tool', description: 'Our humanizer tool converts AI-generated text into writing with authentic, conversational writing and real human writing patterns.' },
+                { title: 'AI Text Rewriter', description: 'Our AI paraphraser detects copied patterns and structure similarity to produce a natural language rewrite.' },
+                { title: 'Human-Style Writing Converter', description: 'Produces human, professional, academic, or simplified rewrites with improved readability.' },
+                { title: 'SEO Rewriter', description: 'Optimizes content for search engines without losing meaning, using our text rewriter.' },
             ],
             whyWeExistTitle: "Why We Exist",
             whyWeExistSubtitle: "We created a solution that makes writing easier, more human, and more natural—instantly. We solve common struggles like:",
             whyWeExistItems: [
-                'AI detection tools',
-                'Robotic AI tone',
-                'Overly perfect grammar',
-                'Repetitive patterns',
-                'Academic or professional originality requirements',
+                'AI detection tools flagging content.',
+                'Robotic AI tone that lacks emotion.',
+                'Overly perfect grammar and repetitive patterns.',
+                'Academic or professional originality requirements.',
+                'Content that needs a conversational, human expression.',
             ],
             visionTitle: "Our Vision",
             visionText: "To build the most reliable, secure, and advanced humanization & originality platform trusted worldwide.",
@@ -281,17 +282,17 @@ export const translations: Translations = {
             comparisonTitle: "AI Humanizer vs. ChatGPT",
             comparisonHeaders: ["Feature", "AI Humanizer Pro", "ChatGPT"],
             comparisonPoints: [
-                { feature: "Ease of Use", humanizer: "One-click conversion", chatGPT: "Requires prompt engineering" },
-                { feature: "Writing Style", humanizer: "Adds human imperfections and natural flow", chatGPT: "Structured sentences, predictable patterns" },
-                { feature: "AI Detection", humanizer: "Specifically designed to bypass detectors", chatGPT: "Can still be flagged as AI-generated" },
-                { feature: "Account Needed", humanizer: "No account required", chatGPT: "Requires an OpenAI account" },
+                { feature: "Ease of Use", humanizer: "One-click human writing generator", chatGPT: "Requires prompt engineering" },
+                { feature: "Writing Style", humanizer: "Adds human expression and natural tone", chatGPT: "Structured sentences, predictable patterns" },
+                { feature: "AI Detection Bypass", humanizer: "Specifically designed as an anti-ai detector tool", chatGPT: "Often flagged as AI-generated" },
+                { feature: "Account Needed", humanizer: "Free AI humanizer tool, no account needed", chatGPT: "Requires an OpenAI account" },
             ],
             faqTitle: "Frequently Asked Questions",
             faqs: [
-                { question: "Why should I use this instead of ChatGPT?", answer: "ChatGPT is powerful, but it creates text that still sounds like AI. Our humanizer is trained specifically to rewrite text with natural human variations, emotional flow, and sentence randomness — making it undetectable by AI detectors." },
-                { question: "Can ChatGPT do the same thing?", answer: "Not without advanced prompts, repeated attempts, and fine-tuned output. Our tool does it instantly." },
-                { question: "Does the humanizer change the meaning?", answer: "No. It rewrites your text clearly while keeping your original message intact." },
-                { question: "Will it pass AI detection tools?", answer: "Yes, it is specifically designed to make text look like it was written by a human, increasing the chances of passing detection systems." }
+                { question: "How to humanize AI text?", answer: "Simply paste your robotic AI text into our tool, select your desired style (like 'Ultra Humanized'), and click the button. Our AI text humanizer will rewrite the content to sound natural and authentic." },
+                { question: "What is the best AI text humanizer online?", answer: "The best AI text humanizer is one that improves readability, adds human expression, and can rewrite text to avoid AI detection. Our tool is designed to do all three, making it a top choice." },
+                { question: "Can this tool help me bypass AI detectors?", answer: "Yes. Our anti-AI detector text rewriter is specifically designed to convert AI text to human writing, using patterns that are less likely to be flagged by common AI detectors." },
+                { question: "How do I make ChatGPT writing sound human?", answer: "You can use a specialized AI text rewriting tool like this one. It refines and rewrites AI-generated content to improve flow and tone, adding a more personalized and conversational feel that is common in human writing." }
             ]
         },
         privacy: {
@@ -858,7 +859,7 @@ export const translations: Translations = {
                 { title: "Wie wir Ihre Informationen verwenden", points: ["Um unsere KI-Dienste bereitzustellen und zu verbessern.", "Um die Benutzererfahrung zu verbessern und Missbrauch zu verhindern.", "Um auf Support-Anfragen zu antworten.", "Wir verkaufen Ihre Daten niemals."] },
                 { title: "Text- & Dokumentenverarbeitung", points: ["Ihr Text wird vorübergehend für die Aufgabe verarbeitet.", "Er wird nicht dauerhaft gespeichert oder an Dritte weitergegeben.", "Inhalte werden nach Abschluss der Aufgabe automatisch gelöscht."] },
                 { title: "Cookies", points: ["Wir verwenden essentielle Cookies für Website-Funktionen.", "Analyse-Cookies helfen uns, die Benutzererfahrung zu verbessern.", "Sie können Cookies jederzeit in Ihrem Browser deaktivieren."] },
-                { title: "Dienste von Drittanbietern", points: ["Wir können Google Analytics, Firebase-Hosting und Zahlungs-Gateways verwenden.", "Diese Dienste sammeln ihre eigenen Daten gemäß ihren jeweiligen Datenschutzrichtlinien."] },
+                { title: "Dienste von Drittanbietern", points: ["Wir können Google Analytics, Firebase-hosting und Zahlungs-Gateways verwenden.", "Diese Dienste sammeln ihre eigenen Daten gemäß ihren jeweiligen Datenschutzrichtlinien."] },
                 { title: "Ihre Rechte", points: ["Sie können die Löschung von Daten beantragen oder fragen, welche Daten wir speichern.", "Sie können sich von der Analyse abmelden.", "Kontaktieren Sie uns unter support@all2ool.com für Anfragen."] }
             ],
             policyChangesTitle: "Änderungen der Richtlinie",
