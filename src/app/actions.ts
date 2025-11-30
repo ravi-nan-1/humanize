@@ -44,7 +44,7 @@ type HumanizeAllInput = z.infer<typeof HumanizeTextInputSchema>;
 // Helper to safely translate text
 async function safeTranslate(text: string | null | undefined, language: string): Promise<TranslateTextOutput> {
     if (!text || !text.trim()) {
-        return Promise.resolve({ translatedText: '' });
+        return Promise.resolve({ translatedText: text || '' });
     }
     return translateText({ text, language });
 }
@@ -55,9 +55,9 @@ export async function humanizeAll(input: HumanizeAllInput) {
     const validatedInput = HumanizeTextInputSchema.parse(input);
 
     const [humanizedResult, simplifiedResult, professionalResult] = await Promise.all([
-      humanizeText(validatedInput),
-      simplifyComplexText({ text: validatedInput.text }),
-      adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
+      humanizeText(validatedInput).catch(e => { console.error("Error in humanizeText:", e); return null; }),
+      simplifyComplexText({ text: validatedInput.text }).catch(e => { console.error("Error in simplifyComplexText:", e); return null; }),
+      adjustTextTone({ text: validatedInput.text, tone: 'Professional' }).catch(e => { console.error("Error in adjustTextTone:", e); return null; })
     ]);
 
     let humanized = humanizedResult?.humanizedVersion;
@@ -83,7 +83,7 @@ export async function humanizeAll(input: HumanizeAllInput) {
       error: null,
     };
   } catch (e) {
-    console.error(e);
+    console.error("Error in humanizeAll:", e);
     if (e instanceof z.ZodError) {
         return { error: 'Invalid input provided. Please check the form and try again.' };
     }
@@ -110,19 +110,19 @@ export async function writeEmailAction(input: WriteEmailActionInput) {
         const validatedInput = WriteEmailInputSchema.parse(input);
         const result = await writeEmail(validatedInput);
 
-        let emailContent = result.emailContent;
+        let emailContent = result?.emailContent;
 
         if (validatedInput.language && validatedInput.language !== 'en' && emailContent) {
-            const translatedResult = await translateText({ text: emailContent, language: validatedInput.language });
+            const translatedResult = await safeTranslate(emailContent, validatedInput.language);
             emailContent = translatedResult.translatedText;
         }
 
         return {
-            emailContent: emailContent,
+            emailContent: emailContent || '',
             error: null,
         };
     } catch (e) {
-        console.error(e);
+        console.error("Error in writeEmailAction:", e);
         if (e instanceof z.ZodError) {
             return { error: 'Invalid input provided. Please check the form and try again.', emailContent: null };
         }
