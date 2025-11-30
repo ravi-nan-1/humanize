@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import Footer from '@/components/footer';
+import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: 'AI Humanizer Pro',
@@ -22,7 +23,9 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased flex flex-col min-h-screen">
         <div className="flex-1">
+          <Suspense fallback={<div>Loading...</div>}>
             {children}
+          </Suspense>
         </div>
         <Footer />
         <Toaster />

@@ -5,6 +5,7 @@ import { simplifyComplexText } from '@/ai/flows/simplify-complex-text';
 import { adjustTextTone } from '@/ai/flows/adjust-text-tone';
 import { writeEmail } from '@/ai/flows/write-email';
 import { z } from 'zod';
+import { translateText } from '@/ai/flows/translate-text';
 
 const HumanizeTextInputSchema = z.object({
     text: z.string(),
@@ -34,6 +35,7 @@ const HumanizeTextInputSchema = z.object({
     seoRewrite: z.boolean(),
     paraphrasedVersions: z.boolean(),
     multipleVariations: z.boolean(),
+    language: z.string().optional(),
 });
 
 type HumanizeAllInput = z.infer<typeof HumanizeTextInputSchema>;
@@ -48,10 +50,26 @@ export async function humanizeAll(input: HumanizeAllInput) {
       adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
     ]);
 
+    let humanized = humanizedResult.humanizedVersion;
+    let simplified = simplifiedResult.simplifiedText;
+    let professional = professionalResult.rewrittenText;
+
+    if (validatedInput.language && validatedInput.language !== 'en') {
+        const [translatedHumanized, translatedSimplified, translatedProfessional] = await Promise.all([
+            translateText({ text: humanized, language: validatedInput.language }),
+            translateText({ text: simplified, language: validatedInput.language }),
+            translateText({ text: professional, language: validatedInput.language }),
+        ]);
+        humanized = translatedHumanized.translatedText;
+        simplified = translatedSimplified.translatedText;
+        professional = translatedProfessional.translatedText;
+    }
+
+
     return {
-      humanized: humanizedResult.humanizedVersion,
-      simplified: simplifiedResult.simplifiedText,
-      professional: professionalResult.rewrittenText,
+      humanized: humanized,
+      simplified: simplified,
+      professional: professional,
       error: null,
     };
   } catch (e) {
@@ -72,6 +90,7 @@ const WriteEmailInputSchema = z.object({
     topic: z.string().min(1, 'Topic is required.'),
     recipient: z.string().min(1, 'Recipient is required.'),
     tone: z.enum(['Professional', 'Casual', 'Friendly', 'Formal']),
+    language: z.string().optional(),
 });
 
 type WriteEmailActionInput = z.infer<typeof WriteEmailInputSchema>;
@@ -80,8 +99,16 @@ export async function writeEmailAction(input: WriteEmailActionInput) {
     try {
         const validatedInput = WriteEmailInputSchema.parse(input);
         const result = await writeEmail(validatedInput);
+
+        let emailContent = result.emailContent;
+
+        if (validatedInput.language && validatedInput.language !== 'en') {
+            const translatedResult = await translateText({ text: emailContent, language: validatedInput.language });
+            emailContent = translatedResult.translatedText;
+        }
+
         return {
-            emailContent: result.emailContent,
+            emailContent: emailContent,
             error: null,
         };
     } catch (e) {

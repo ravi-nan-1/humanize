@@ -66,6 +66,7 @@ import {
   Split,
   Bot,
   Mail,
+  Languages,
 } from "lucide-react";
 
 const humanizerFormSchema = z.object({
@@ -100,12 +101,14 @@ const humanizerFormSchema = z.object({
   seoRewrite: z.boolean().default(false),
   paraphrasedVersions: z.boolean().default(false),
   multipleVariations: z.boolean().default(false),
+  language: z.string().default('en'),
 });
 
 const emailFormSchema = z.object({
     topic: z.string().min(1, { message: "Topic is required." }),
     recipient: z.string().min(1, { message: "Recipient is required." }),
     tone: z.enum(['Professional', 'Casual', 'Friendly', 'Formal']).default('Professional'),
+    language: z.string().default('en'),
 });
 
 type HumanizerFormValues = z.infer<typeof humanizerFormSchema>;
@@ -125,6 +128,15 @@ const styleOptions = [
   ] as const;
 
 const emailToneOptions = ['Professional', 'Casual', 'Friendly', 'Formal'] as const;
+
+const languageOptions = [
+    { value: 'en', label: 'English' },
+    { value: 'es', label: 'Spanish' },
+    { value: 'fr', label: 'French' },
+    { value: 'de', label: 'German' },
+    { value: 'zh', label: 'Mandarin' },
+    { value: 'hi', label: 'Hindi' },
+];
 
 const extraFeatures = [
     { id: 'removeAITone', label: 'Remove AI Tone', icon: BrainCircuit },
@@ -155,7 +167,22 @@ export function HumanizerForm() {
       resolver: zodResolver(humanizerFormSchema),
       defaultValues: {
         text: "",
-        ...humanizerFormSchema.parse({ text: " ".repeat(20) })
+        style: "Ultra Humanized",
+        creativity: 0.7,
+        tone: 0.5,
+        length: "same",
+        sentenceBySentence: false,
+        grammarCheck: false,
+        toneAdjustment: false,
+        lengthAdjustment: false,
+        removeAITone: false,
+        creativeEnhancement: false,
+        simplifyComplexText: false,
+        professionalRewrite: false,
+        seoRewrite: false,
+        paraphrasedVersions: false,
+        multipleVariations: false,
+        language: 'en',
       },
     });
 
@@ -165,6 +192,7 @@ export function HumanizerForm() {
             topic: "",
             recipient: "",
             tone: "Professional",
+            language: 'en',
         },
     });
   
@@ -362,6 +390,32 @@ export function HumanizerForm() {
                                     )}
                                     />
                                 </div>
+                                <FormField
+                                    control={humanizerForm.control}
+                                    name="language"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                        <FormLabel className="flex items-center gap-2"><Languages className="h-4 w-4" /> Language</FormLabel>
+                                        <Select
+                                            onValueChange={field.onChange}
+                                            defaultValue={field.value}
+                                        >
+                                            <FormControl>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder="Select a language" />
+                                            </SelectTrigger>
+                                            </FormControl>
+                                            <SelectContent>
+                                            {languageOptions.map((lang) => (
+                                                <SelectItem key={lang.value} value={lang.value}>
+                                                {lang.label}
+                                                </SelectItem>
+                                            ))}
+                                            </SelectContent>
+                                        </Select>
+                                        </FormItem>
+                                    )}
+                                />
                                 <Accordion type="single" collapsible>
                                     <AccordionItem value="extra-features">
                                     <AccordionTrigger className="text-sm font-medium">
@@ -456,6 +510,32 @@ export function HumanizerForm() {
                                             </FormItem>
                                         )}
                                         />
+                                     <FormField
+                                        control={emailForm.control}
+                                        name="language"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                            <FormLabel className="flex items-center gap-2"><Languages className="h-4 w-4" /> Language</FormLabel>
+                                            <Select
+                                                onValueChange={field.onChange}
+                                                defaultValue={field.value}
+                                            >
+                                                <FormControl>
+                                                <SelectTrigger>
+                                                    <SelectValue placeholder="Select a language" />
+                                                </SelectTrigger>
+                                                </FormControl>
+                                                <SelectContent>
+                                                {languageOptions.map((lang) => (
+                                                    <SelectItem key={lang.value} value={lang.value}>
+                                                    {lang.label}
+                                                    </SelectItem>
+                                                ))}
+                                                </SelectContent>
+                                            </Select>
+                                            </FormItem>
+                                        )}
+                                    />
                                 </CardContent>
                                 <CardFooter>
                                     <Button type="submit" className="w-full" disabled={isPending}>
