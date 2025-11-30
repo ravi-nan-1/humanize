@@ -70,14 +70,11 @@ export async function humanizeAll(input: HumanizeAllInput) {
     let professional = results[2].status === 'fulfilled' ? results[2].value.rewrittenText : '';
     
     if (validatedInput.language && validatedInput.language !== 'en') {
-        const [translatedHumanized, translatedSimplified, translatedProfessional] = await Promise.all([
+        [humanized, simplified, professional] = await Promise.all([
             safeTranslate(humanized, validatedInput.language),
             safeTranslate(simplified, validatedInput.language),
             safeTranslate(professional, validatedInput.language),
         ]);
-        humanized = translatedHumanized;
-        simplified = translatedSimplified;
-        professional = translatedProfessional;
     }
 
     return {
