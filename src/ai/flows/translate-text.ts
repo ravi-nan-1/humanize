@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -42,7 +43,7 @@ const translateTextFlow = ai.defineFlow(
     outputSchema: TranslateTextOutputSchema,
   },
   async input => {
-    if (!input.text) {
+    if (!input.text.trim()) {
         return { translatedText: '' };
     }
     const {output} = await translateTextPrompt(input);

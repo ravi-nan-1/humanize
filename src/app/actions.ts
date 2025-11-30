@@ -1,3 +1,4 @@
+
 'use server';
 
 import { humanizeText, type HumanizeTextInput } from '@/ai/flows/humanize-text';
@@ -50,15 +51,15 @@ export async function humanizeAll(input: HumanizeAllInput) {
       adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
     ]);
 
-    let humanized = humanizedResult.humanizedVersion;
-    let simplified = simplifiedResult.simplifiedText;
-    let professional = professionalResult.rewrittenText;
+    let humanized = humanizedResult?.humanizedVersion || '';
+    let simplified = simplifiedResult?.simplifiedText || '';
+    let professional = professionalResult?.rewrittenText || '';
 
     if (validatedInput.language && validatedInput.language !== 'en') {
         const [translatedHumanized, translatedSimplified, translatedProfessional] = await Promise.all([
-            translateText({ text: humanized, language: validatedInput.language }),
-            translateText({ text: simplified, language: validatedInput.language }),
-            translateText({ text: professional, language: validatedInput.language }),
+            humanized ? translateText({ text: humanized, language: validatedInput.language }) : Promise.resolve({ translatedText: '' }),
+            simplified ? translateText({ text: simplified, language: validatedInput.language }) : Promise.resolve({ translatedText: '' }),
+            professional ? translateText({ text: professional, language: validatedInput.language }) : Promise.resolve({ translatedText: '' }),
         ]);
         humanized = translatedHumanized.translatedText;
         simplified = translatedSimplified.translatedText;
@@ -102,7 +103,7 @@ export async function writeEmailAction(input: WriteEmailActionInput) {
 
         let emailContent = result.emailContent;
 
-        if (validatedInput.language && validatedInput.language !== 'en') {
+        if (validatedInput.language && validatedInput.language !== 'en' && emailContent) {
             const translatedResult = await translateText({ text: emailContent, language: validatedInput.language });
             emailContent = translatedResult.translatedText;
         }
