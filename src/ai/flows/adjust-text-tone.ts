@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -13,20 +14,7 @@ import {z} from 'genkit';
 
 const AdjustTextToneInputSchema = z.object({
   text: z.string().describe('The input text to adjust the tone of.'),
-  tone: z
-    .enum([
-      'Human Casual',
-      'Professional',
-      'Academic',
-      'Creative',
-      'Story-like',
-      'Ultra Humanized',
-      'SEO-friendly',
-      'Simple English',
-      'Kid-friendly',
-      'Expert tone',
-    ])
-    .describe('The desired tone of the rewritten text.'),
+  tone: z.string().describe('The desired tone of the rewritten text.'),
 });
 export type AdjustTextToneInput = z.infer<typeof AdjustTextToneInputSchema>;
 

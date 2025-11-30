@@ -59,15 +59,17 @@ export async function humanizeAll(input: HumanizeAllInput) {
   try {
     const validatedInput = HumanizeTextInputSchema.parse(input);
 
-    const results = await Promise.allSettled([
+    const [humanizeResult, simplifyResult, professionalResult] = await Promise.allSettled([
       humanizeText(validatedInput),
       simplifyComplexText({ text: validatedInput.text }),
       adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
     ]);
 
-    let humanized = results[0].status === 'fulfilled' ? results[0].value.humanizedVersion : '';
-    let simplified = results[1].status === 'fulfilled' ? results[1].value.simplifiedText : '';
-    let professional = results[2].status === 'fulfilled' ? results[2].value.rewrittenText : '';
+    let humanized = humanizeResult.status === 'fulfilled' ? humanizeResult.value.humanizedVersion : '';
+    
+    // Fallback logic: if simplify or professional fail, use the humanized version.
+    let simplified = simplifyResult.status === 'fulfilled' ? simplifyResult.value.simplifiedText : humanized;
+    let professional = professionalResult.status === 'fulfilled' ? professionalResult.value.rewrittenText : humanized;
     
     if (validatedInput.language && validatedInput.language !== 'en') {
         [humanized, simplified, professional] = await Promise.all([
