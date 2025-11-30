@@ -65,16 +65,27 @@ export async function humanizeAll(input: HumanizeAllInput) {
       adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
     ]);
 
-    let humanized = humanizeResult.status === 'fulfilled' ? (humanizeResult.value?.humanizedVersion || '') : '';
+    let humanized = '';
+    if (humanizeResult.status === 'fulfilled' && humanizeResult.value?.humanizedVersion) {
+        humanized = humanizeResult.value.humanizedVersion;
+    } else {
+        console.error("Humanize text failed:", humanizeResult.reason);
+        // Fallback to original text if humanization fails, as it's the primary operation
+        humanized = validatedInput.text;
+    }
     
     let simplified = humanized;
     if (simplifyResult.status === 'fulfilled' && simplifyResult.value?.simplifiedText) {
         simplified = simplifyResult.value.simplifiedText;
+    } else {
+        console.error("Simplify text failed:", simplifyResult.status === 'rejected' ? simplifyResult.reason : 'No text');
     }
 
     let professional = humanized;
     if (professionalResult.status === 'fulfilled' && professionalResult.value?.rewrittenText) {
         professional = professionalResult.value.rewrittenText;
+    } else {
+        console.error("Professional tone adjustment failed:", professionalResult.status === 'rejected' ? professionalResult.reason : 'No text');
     }
     
     if (validatedInput.language && validatedInput.language !== 'en') {
@@ -99,9 +110,9 @@ export async function humanizeAll(input: HumanizeAllInput) {
         : 'An unexpected error occurred while processing your request. Please try again later.';
     return { 
         error: errorMessage,
-        humanized: '',
-        simplified: '',
-        professional: '',
+        humanized: input.text, // Fallback to original text on error
+        simplified: input.text,
+        professional: input.text,
     };
   }
 }

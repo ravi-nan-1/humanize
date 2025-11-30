@@ -31,6 +31,7 @@ const adjustTextTonePrompt = ai.definePrompt({
   name: 'adjustTextTonePrompt',
   input: {schema: AdjustTextToneInputSchema},
   output: {schema: AdjustTextToneOutputSchema},
+  model: 'googleai/gemini-1.5-flash',
   prompt: `Rewrite the following text with a {{{tone}}} tone:
 
 {{{text}}} `,

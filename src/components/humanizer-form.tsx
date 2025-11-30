@@ -163,7 +163,7 @@ export function HumanizerForm() {
     const humanizerForm = useForm<HumanizerFormValues>({
       resolver: zodResolver(humanizerFormSchema),
       defaultValues: {
-        text: "",
+        text: "The rapid development of artificial intelligence has significantly transformed the way people create, share, and analyze information. Many individuals rely on AI tools to generate content quickly, but this often leads to writing that sounds repetitive, overly structured, or unnatural. As a result, users may face challenges when their content is reviewed by AI detection systems, academic platforms, or strict quality checks. To ensure authenticity, it is essential to rewrite AI-generated text into language that feels more human, expressive, and natural without losing its original meaning.",
         style: "Ultra Humanized",
         creativity: 0.7,
         tone: 0.5,
@@ -207,6 +207,7 @@ export function HumanizerForm() {
     const onHumanizerSubmit = (values: HumanizerFormValues) => {
       startTransition(async () => {
         setOutputs({ humanized: "", simplified: "", professional: "", email: "" });
+        setActiveOutputTab("humanized");
         const result = await humanizeAll(values);
   
         if (result.error) {
