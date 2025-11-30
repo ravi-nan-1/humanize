@@ -154,7 +154,6 @@ export function HumanizerForm() {
       professional: "",
       email: "",
     });
-    const [activeOutputTab, setActiveOutputTab] = useState("humanized");
     const [activeFeatureTab, setActiveFeatureTab] = useState("humanizer");
 
     const lang = searchParams.get('lang') || 'en';
@@ -193,10 +192,16 @@ export function HumanizerForm() {
         },
     });
 
+    const { setValue: setHumanizerValue } = humanizerForm;
+    const { setValue: setEmailValue } = emailForm;
+
     useEffect(() => {
-        humanizerForm.setValue('language', lang);
-        emailForm.setValue('language', lang);
-    }, [lang, humanizerForm, emailForm]);
+        setHumanizerValue('language', lang);
+    }, [lang, setHumanizerValue]);
+
+    useEffect(() => {
+        setEmailValue('language', lang);
+    }, [lang, setEmailValue]);
   
     const onHumanizerSubmit = (values: HumanizerFormValues) => {
       startTransition(async () => {
@@ -215,9 +220,8 @@ export function HumanizerForm() {
             ...prev,
             humanized: result.humanized,
             simplified: result.simplified,
-            professional: result.professional,
+            professional: result.professional
           }));
-          setActiveOutputTab('humanized');
         }
       });
     };
@@ -242,7 +246,7 @@ export function HumanizerForm() {
         });
       };
   
-    const activeContent = activeFeatureTab === 'email' ? outputs.email : outputs[activeOutputTab as keyof Omit<typeof outputs, 'email'>] || "";
+    const activeContent = activeFeatureTab === 'email' ? outputs.email : outputs.humanized;
   
     const handleCopy = () => {
       if (!activeContent) return;
@@ -256,7 +260,7 @@ export function HumanizerForm() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${activeOutputTab}_output.txt`;
+      a.download = `humanized_output.txt`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -518,18 +522,7 @@ export function HumanizerForm() {
                 </CardHeader>
                 <CardContent>
                 {activeFeatureTab === 'humanizer' ? (
-                    <Tabs
-                        value={activeOutputTab}
-                        defaultValue="humanized"
-                        className="w-full"
-                        onValueChange={setActiveOutputTab}
-                    >
-                        <TabsList className="grid w-full grid-cols-3">
-                        <TabsTrigger value="humanized">{t.output.tabs.humanized}</TabsTrigger>
-                        <TabsTrigger value="simplified">{t.output.tabs.simplified}</TabsTrigger>
-                        <TabsTrigger value="professional">{t.output.tabs.professional}</TabsTrigger>
-                        </TabsList>
-                        <div className="mt-4 min-h-[400px] rounded-md border bg-muted/50 p-4">
+                    <div className="mt-4 min-h-[400px] rounded-md border bg-muted/50 p-4">
                         {isPending ? (
                             <div className="space-y-3">
                                 <Skeleton className="h-4 w-full" />
@@ -539,20 +532,9 @@ export function HumanizerForm() {
                                 <Skeleton className="h-4 w-3/4" />
                             </div>
                         ) : (
-                            <>
-                                <TabsContent value="humanized" className="mt-0">
-                                    {outputs.humanized || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer}/>}
-                                </TabsContent>
-                                <TabsContent value="simplified" className="mt-0">
-                                    {outputs.simplified || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer} />}
-                                </TabsContent>
-                                <TabsContent value="professional" className="mt-0">
-                                    {outputs.professional || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer} />}
-                                </TabsContent>
-                            </>
+                           (outputs.humanized && outputs.humanized.trim() !== '') ? outputs.humanized : <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer}/>
                         )}
-                        </div>
-                    </Tabs>
+                    </div>
                 ) : (
                     <div className="mt-4 min-h-[400px] rounded-md border bg-muted/50 p-4">
                         {isPending ? (
@@ -590,3 +572,5 @@ export function HumanizerForm() {
           </div>
       )
   }
+
+    

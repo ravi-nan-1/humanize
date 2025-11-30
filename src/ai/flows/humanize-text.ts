@@ -50,39 +50,14 @@ const HumanizeTextOutputSchema = z.object({
 });
 export type HumanizeTextOutput = z.infer<typeof HumanizeTextOutputSchema>;
 
-export async function humanizeText(input: HumanizeTextInput): Promise<HumanizeTextOutput> {
-  return humanizeTextFlow(input);
-}
 
-const prompt = ai.definePrompt({
+const humanizeTextPrompt = ai.definePrompt({
   name: 'humanizeTextPrompt',
   input: {schema: HumanizeTextInputSchema},
   output: {schema: HumanizeTextOutputSchema},
-  prompt: `You are an advanced AI Humanizer & Text Rewriting Engine designed to transform AI-generated or robotic text into highly natural, human-written, undetectable, and fully original content.\n\nYour responsibilities:\n\n1. HUMANIZE THE TEXT FULLY\n\nRewrite the following text to make it:\n\nNatural\nHuman-like\nConversational when needed
-Emotionally rich
-Context-aware
-Flowing smoothly
-Free of robotic patterns
-Free of AI-generated fingerprints
-Free from repetitive structures
-Free from predictable word patterns\n\n2. AI DETECTION BYPASS\n\nEnsure rewritten text:\n\nPasses GPTZero, Turnitin, CopyLeaks, ZeroGPT, ContentAtScale, Undetectable.ai, and all major AI detectors\nHas high burstiness
-High perplexity
-Sentence length variation
-Word variety
-Human-style complexity
-Organic creativity\n\nDO NOT overuse complex words.\nDO NOT produce repetitive sentence style or structure.\n\n3. ORIGINALITY + PLAGIARISM SAFE\n\nEvery output must be:\n\n100% unique
-Rewritten from scratch
-Not detectable as AI
-Not similar to the input
-Free of plagiarism\nFree of copyrighted copying\nMaintain the same meaning, but rewrite every part.\n\n4. FIX EVERYTHING\n\nAutomatically fix:\n\nGrammar
-Tone
-Structure
-Clarity
-Repetition
-Spelling
-Passive voice
-Awkward phrasing
-Unnatural transitions\n\nUse {{{style}}} style. Creativity is set to {{{creativity}}}, tone is set to {{{tone}}}, and length is set to {{{length}}}.\n\nRewrite the following text:\n\n{{text}}`,
+  prompt: `Rewrite the following text with a {{{style}}} tone. Ensure the output is a valid JSON object with the key "humanizedVersion".
+
+{{{text}}}`,
 });
 
 const humanizeTextFlow = ai.defineFlow(
@@ -92,7 +67,11 @@ const humanizeTextFlow = ai.defineFlow(
     outputSchema: HumanizeTextOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await humanizeTextPrompt(input);
     return output!;
   }
 );
+
+export async function humanizeText(input: HumanizeTextInput): Promise<HumanizeTextOutput> {
+  return humanizeTextFlow(input);
+}
