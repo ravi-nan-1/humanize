@@ -5,7 +5,7 @@ import { useState, useTransition, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { humanizeAll, writeEmailAction } from "@/app/actions";
+import { humanizeAll, writeEmailAction, translateOutput } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { useSearchParams } from 'next/navigation';
 import { translations } from "@/lib/translations";
@@ -69,6 +69,7 @@ import {
   Split,
   Bot,
   Mail,
+  Languages,
 } from "lucide-react";
 
 const humanizerFormSchema = z.object({
@@ -95,26 +96,32 @@ const humanizerFormSchema = z.object({
   sentenceBySentence: z.boolean().default(false),
   grammarCheck: z.boolean().default(false),
   toneAdjustment: z.boolean().default(false),
-  lengthAdjustment: z.boolean().default(false),
-  removeAITone: z.boolean().default(false),
+  removeAITone: z.boolean().default(true),
   creativeEnhancement: z.boolean().default(false),
   simplifyComplexText: z.boolean().default(false),
   professionalRewrite: z.boolean().default(false),
   seoRewrite: z.boolean().default(false),
   paraphrasedVersions: z.boolean().default(false),
   multipleVariations: z.boolean().default(false),
-  language: z.string().default('en'),
 });
 
 const emailFormSchema = z.object({
     topic: z.string().min(1, { message: "Topic is required." }),
     recipient: z.string().min(1, { message: "Recipient is required." }),
     tone: z.enum(['Professional', 'Casual', 'Friendly', 'Formal']).default('Professional'),
-    language: z.string().default('en'),
 });
 
 type HumanizerFormValues = z.infer<typeof humanizerFormSchema>;
 type EmailFormValues = z.infer<typeof emailFormSchema>;
+
+const languageOptions = [
+  { value: 'en', label: 'English' },
+  { value: 'es', label: 'Spanish' },
+  { value: 'fr', label: 'French' },
+  { value: 'de', label: 'German' },
+  { value: 'zh', label: 'Mandarin' },
+  { value: 'hi', label: 'Hindi' },
+];
 
 const styleOptions = [
     "Human Casual",
@@ -148,14 +155,23 @@ export function HumanizerForm() {
     const [isPending, startTransition] = useTransition();
     const { toast } = useToast();
     const searchParams = useSearchParams();
-    const [outputs, setOutputs] = useState({
+    
+    const [originalOutputs, setOriginalOutputs] = useState({
       humanized: "",
       simplified: "",
       professional: "",
       email: "",
     });
+    const [displayOutputs, setDisplayOutputs] = useState({
+        humanized: "",
+        simplified: "",
+        professional: "",
+        email: "",
+    });
+
     const [activeInputTab, setActiveInputTab] = useState("humanizer");
     const [activeOutputTab, setActiveOutputTab] = useState("humanized");
+    const [outputLanguage, setOutputLanguage] = useState(searchParams.get('lang') || 'en');
 
     const lang = searchParams.get('lang') || 'en';
     const t = translations[lang]?.humanizerForm || translations['en'].humanizerForm;
@@ -171,15 +187,13 @@ export function HumanizerForm() {
         sentenceBySentence: false,
         grammarCheck: false,
         toneAdjustment: false,
-        lengthAdjustment: false,
-        removeAITone: false,
+        removeAITone: true,
         creativeEnhancement: false,
         simplifyComplexText: false,
         professionalRewrite: false,
         seoRewrite: false,
         paraphrasedVersions: false,
         multipleVariations: false,
-        language: lang,
       },
     });
 
@@ -189,24 +203,50 @@ export function HumanizerForm() {
             topic: "",
             recipient: "",
             tone: "Professional",
-            language: lang,
         },
     });
 
-    const { setValue: setHumanizerValue } = humanizerForm;
-    const { setValue: setEmailValue } = emailForm;
-
     useEffect(() => {
-        setHumanizerValue('language', lang, { shouldValidate: true });
-    }, [lang, setHumanizerValue]);
+        setOutputLanguage(lang);
+    }, [lang]);
 
-    useEffect(() => {
-        setEmailValue('language', lang, { shouldValidate: true });
-    }, [lang, setEmailValue]);
+    const handleOutputLanguageChange = (newLang: string) => {
+        setOutputLanguage(newLang);
+        startTransition(async () => {
+            const outputsToTranslate = { ...originalOutputs };
+            const translated = { ...displayOutputs };
+
+            const translateIfNeeded = async (text: string) => {
+                if (!text) return text;
+                const result = await translateOutput({ text, language: newLang });
+                if (result.error) {
+                    toast({ variant: "destructive", title: "Translation failed", description: result.error });
+                    return text;
+                }
+                return result.translatedText;
+            };
+
+            if (activeInputTab === 'humanizer') {
+                const [humanized, simplified, professional] = await Promise.all([
+                    translateIfNeeded(outputsToTranslate.humanized),
+                    translateIfNeeded(outputsToTranslate.simplified),
+                    translateIfNeeded(outputsToTranslate.professional),
+                ]);
+                translated.humanized = humanized;
+                translated.simplified = simplified;
+                translated.professional = professional;
+            } else {
+                translated.email = await translateIfNeeded(outputsToTranslate.email);
+            }
+            setDisplayOutputs(translated);
+        });
+    }
   
     const onHumanizerSubmit = (values: HumanizerFormValues) => {
       startTransition(async () => {
-        setOutputs({ humanized: "", simplified: "", professional: "", email: "" });
+        const resetState = { humanized: "", simplified: "", professional: "", email: "" };
+        setOriginalOutputs(resetState);
+        setDisplayOutputs(resetState);
         setActiveOutputTab("humanized");
         const result = await humanizeAll(values);
   
@@ -216,21 +256,41 @@ export function HumanizerForm() {
             title: "An error occurred",
             description: result.error,
           });
-          setOutputs({ humanized: values.text, simplified: values.text, professional: values.text, email: '' });
+          const errorState = { humanized: values.text, simplified: values.text, professional: values.text, email: '' };
+          setOriginalOutputs(errorState);
+          setDisplayOutputs(errorState);
         } else {
-          setOutputs(prev => ({
-            ...prev,
-            humanized: result.humanized,
-            simplified: result.simplified,
-            professional: result.professional
-          }));
+            const newOutputs = {
+                humanized: result.humanized,
+                simplified: result.simplified,
+                professional: result.professional,
+                email: ''
+            };
+            setOriginalOutputs(newOutputs);
+            
+            if (outputLanguage !== 'en') {
+                const translated = { ...newOutputs };
+                const translateIfNeeded = async (text: string) => {
+                    if (!text) return text;
+                    const transResult = await translateOutput({ text, language: outputLanguage });
+                    return transResult.translatedText;
+                };
+                translated.humanized = await translateIfNeeded(newOutputs.humanized);
+                translated.simplified = await translateIfNeeded(newOutputs.simplified);
+                translated.professional = await translateIfNeeded(newOutputs.professional);
+                setDisplayOutputs(translated);
+            } else {
+                setDisplayOutputs(newOutputs);
+            }
         }
       });
     };
 
     const onEmailSubmit = (values: EmailFormValues) => {
         startTransition(async () => {
-          setOutputs(prev => ({ ...prev, email: "" }));
+          setOriginalOutputs(prev => ({...prev, email: ""}));
+          setDisplayOutputs(prev => ({...prev, email: ""}));
+          
           const result = await writeEmailAction(values);
     
           if (result.error) {
@@ -240,15 +300,20 @@ export function HumanizerForm() {
               description: result.error,
             });
           } else {
-            setOutputs(prev => ({
-              ...prev,
-              email: result.emailContent || "",
-            }));
+            const emailContent = result.emailContent || "";
+            setOriginalOutputs(prev => ({...prev, email: emailContent }));
+
+            if (outputLanguage !== 'en' && emailContent) {
+                 const transResult = await translateOutput({ text: emailContent, language: outputLanguage });
+                 setDisplayOutputs(prev => ({ ...prev, email: transResult.translatedText || "" }));
+            } else {
+                 setDisplayOutputs(prev => ({ ...prev, email: emailContent }));
+            }
           }
         });
       };
   
-    const activeContent = activeInputTab === 'email' ? outputs.email : outputs[activeOutputTab as keyof Omit<typeof outputs, 'email'>];
+    const activeContent = activeInputTab === 'email' ? displayOutputs.email : displayOutputs[activeOutputTab as keyof Omit<typeof displayOutputs, 'email'>];
   
     const handleCopy = () => {
       if (!activeContent) return;
@@ -507,18 +572,33 @@ export function HumanizerForm() {
             </Card>
             <Card>
                 <CardHeader className="flex-row items-center justify-between">
-                <div>
+                <div className="flex-grow">
                     <CardTitle className="font-headline">{t.output.title}</CardTitle>
                     <CardDescription>
                     {t.output.description}
                     </CardDescription>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-shrink-0">
+                    <div className="flex items-center gap-1">
+                        <Languages className="h-4 w-4 text-muted-foreground" />
+                        <Select onValueChange={handleOutputLanguageChange} value={outputLanguage}>
+                            <SelectTrigger className="w-[110px] text-xs h-8">
+                                <SelectValue placeholder="Language" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {languageOptions.map(lang => (
+                                <SelectItem key={lang.value} value={lang.value} className="text-xs">
+                                    {lang.label}
+                                </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
                     <Button variant="outline" size="icon" onClick={handleCopy} disabled={!activeContent || isPending}>
-                    <Copy className="h-4 w-4" />
+                        <Copy className="h-4 w-4" />
                     </Button>
                     <Button variant="outline" size="icon" onClick={handleDownload} disabled={!activeContent || isPending}>
-                    <Download className="h-4 w-4" />
+                        <Download className="h-4 w-4" />
                     </Button>
                 </div>
                 </CardHeader>
@@ -532,23 +612,23 @@ export function HumanizerForm() {
                         </TabsList>
                         <TabsContent value="humanized">
                             <div className="mt-4 min-h-[400px] rounded-md border bg-muted/50 p-4">
-                                {isPending ? <OutputSkeleton /> : outputs.humanized || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer}/> }
+                                {isPending ? <OutputSkeleton /> : displayOutputs.humanized || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer}/> }
                             </div>
                         </TabsContent>
                         <TabsContent value="simplified">
                            <div className="mt-4 min-h-[400px] rounded-md border bg-muted/50 p-4">
-                                {isPending ? <OutputSkeleton /> : outputs.simplified || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer}/> }
+                                {isPending ? <OutputSkeleton /> : displayOutputs.simplified || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer}/> }
                             </div>
                         </TabsContent>
                         <TabsContent value="professional">
                             <div className="mt-4 min-h-[400px] rounded-md border bg-muted/50 p-4">
-                                {isPending ? <OutputSkeleton /> : outputs.professional || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer}/> }
+                                {isPending ? <OutputSkeleton /> : displayOutputs.professional || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer}/> }
                             </div>
                         </TabsContent>
                     </Tabs>
                 ) : (
                     <div className="mt-4 min-h-[400px] rounded-md border bg-muted/50 p-4">
-                        {isPending ? <OutputSkeleton /> : outputs.email || <OutputPlaceholder type="email" text={t.output.placeholder.email} /> }
+                        {isPending ? <OutputSkeleton /> : displayOutputs.email || <OutputPlaceholder type="email" text={t.output.placeholder.email} /> }
                     </div>
                 )}
                 </CardContent>

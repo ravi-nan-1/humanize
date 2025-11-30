@@ -28,7 +28,6 @@ const HumanizeTextInputSchema = z.object({
     sentenceBySentence: z.boolean(),
     grammarCheck: z.boolean(),
     toneAdjustment: z.boolean(),
-    lengthAdjustment: z.boolean(),
     removeAITone: z.boolean(),
     creativeEnhancement: z.boolean(),
     simplifyComplexText: z.boolean(),
@@ -36,7 +35,6 @@ const HumanizeTextInputSchema = z.object({
     seoRewrite: z.boolean(),
     paraphrasedVersions: z.boolean(),
     multipleVariations: z.boolean(),
-    language: z.string().optional(),
 });
 
 type HumanizeAllInput = z.infer<typeof HumanizeTextInputSchema>;
@@ -92,14 +90,6 @@ export async function humanizeAll(input: HumanizeAllInput) {
     } else {
         console.error("Professional tone adjustment failed, using fallback:", professionalResult.status === 'rejected' ? professionalResult.reason : 'No text');
     }
-    
-    if (validatedInput.language && validatedInput.language !== 'en') {
-        [humanized, simplified, professional] = await Promise.all([
-            safeTranslate(humanized, validatedInput.language),
-            safeTranslate(simplified, validatedInput.language),
-            safeTranslate(professional, validatedInput.language),
-        ]);
-    }
 
     return {
       humanized,
@@ -126,7 +116,6 @@ const WriteEmailInputSchema = z.object({
     topic: z.string().min(1, 'Topic is required.'),
     recipient: z.string().min(1, 'Recipient is required.'),
     tone: z.enum(['Professional', 'Casual', 'Friendly', 'Formal']),
-    language: z.string().optional(),
 });
 
 type WriteEmailActionInput = z.infer<typeof WriteEmailInputSchema>;
@@ -137,10 +126,6 @@ export async function writeEmailAction(input: WriteEmailActionInput) {
         const result = await writeEmail(validatedInput);
 
         let emailContent = result?.emailContent;
-
-        if (validatedInput.language && validatedInput.language !== 'en' && emailContent) {
-            emailContent = await safeTranslate(emailContent, validatedInput.language);
-        }
 
         return {
             emailContent: emailContent || '',
@@ -155,5 +140,26 @@ export async function writeEmailAction(input: WriteEmailActionInput) {
             error: 'An unexpected error occurred while processing your request. Please try again later.',
             emailContent: null,
         };
+    }
+}
+
+const TranslateOutputSchema = z.object({
+    text: z.string(),
+    language: z.string(),
+});
+
+type TranslateOutputInput = z.infer<typeof TranslateOutputSchema>;
+
+export async function translateOutput(input: TranslateOutputInput) {
+    try {
+        const validatedInput = TranslateOutputSchema.parse(input);
+        const translatedText = await safeTranslate(validatedInput.text, validatedInput.language);
+        return { translatedText, error: null };
+    } catch (e) {
+        console.error("Error in translateOutput:", e);
+        const errorMessage = e instanceof z.ZodError 
+            ? 'Invalid input for translation.'
+            : 'An unexpected error occurred during translation.';
+        return { translatedText: input.text, error: errorMessage };
     }
 }
