@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { humanizeAll } from "@/app/actions";
+import { humanizeAll, writeEmailAction } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 
 import { Button } from "@/components/ui/button";
@@ -34,6 +34,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import {
   Tabs,
@@ -64,9 +65,10 @@ import {
   Smile,
   Split,
   Bot,
+  Mail,
 } from "lucide-react";
 
-const formSchema = z.object({
+const humanizerFormSchema = z.object({
   text: z.string().min(20, {
     message: "Please enter at least 20 characters to humanize.",
   }),
@@ -100,7 +102,14 @@ const formSchema = z.object({
   multipleVariations: z.boolean().default(false),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+const emailFormSchema = z.object({
+    topic: z.string().min(1, { message: "Topic is required." }),
+    recipient: z.string().min(1, { message: "Recipient is required." }),
+    tone: z.enum(['Professional', 'Casual', 'Friendly', 'Formal']).default('Professional'),
+});
+
+type HumanizerFormValues = z.infer<typeof humanizerFormSchema>;
+type EmailFormValues = z.infer<typeof emailFormSchema>;
 
 const styleOptions = [
     "Human Casual",
@@ -114,6 +123,8 @@ const styleOptions = [
     "Kid-friendly",
     "Expert tone",
   ] as const;
+
+const emailToneOptions = ['Professional', 'Casual', 'Friendly', 'Formal'] as const;
 
 const extraFeatures = [
     { id: 'removeAITone', label: 'Remove AI Tone', icon: BrainCircuit },
@@ -129,297 +140,420 @@ const extraFeatures = [
 ] as const;
 
 export function HumanizerForm() {
-  const [isPending, startTransition] = useTransition();
-  const { toast } = useToast();
-  const [outputs, setOutputs] = useState({
-    humanized: "",
-    simplified: "",
-    professional: "",
-  });
-  const [activeTab, setActiveTab] = useState("humanized");
-
-  const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      text: " ".repeat(20),
-      ...formSchema.parse({ text: " ".repeat(20) })
-    },
-  });
-
-  const onSubmit = (values: FormValues) => {
-    startTransition(async () => {
-      setOutputs({ humanized: "", simplified: "", professional: "" });
-      const result = await humanizeAll(values);
-
-      if (result.error) {
-        toast({
-          variant: "destructive",
-          title: "An error occurred",
-          description: result.error,
-        });
-      } else {
-        setOutputs({
-          humanized: result.humanized || "",
-          simplified: result.simplified || "",
-          professional: result.professional || "",
-        });
-      }
+    const [isPending, startTransition] = useTransition();
+    const { toast } = useToast();
+    const [outputs, setOutputs] = useState({
+      humanized: "",
+      simplified: "",
+      professional: "",
+      email: "",
     });
-  };
+    const [activeOutputTab, setActiveOutputTab] = useState("humanized");
+    const [activeFeatureTab, setActiveFeatureTab] = useState("humanizer");
+  
+    const humanizerForm = useForm<HumanizerFormValues>({
+      resolver: zodResolver(humanizerFormSchema),
+      defaultValues: {
+        text: "",
+        ...humanizerFormSchema.parse({ text: " ".repeat(20) })
+      },
+    });
 
-  const activeContent = outputs[activeTab as keyof typeof outputs] || "";
+    const emailForm = useForm<EmailFormValues>({
+        resolver: zodResolver(emailFormSchema),
+        defaultValues: {
+            topic: "",
+            recipient: "",
+            tone: "Professional",
+        },
+    });
+  
+    const onHumanizerSubmit = (values: HumanizerFormValues) => {
+      startTransition(async () => {
+        setOutputs({ humanized: "", simplified: "", professional: "", email: "" });
+        const result = await humanizeAll(values);
+  
+        if (result.error) {
+          toast({
+            variant: "destructive",
+            title: "An error occurred",
+            description: result.error,
+          });
+        } else {
+          setOutputs(prev => ({
+            ...prev,
+            humanized: result.humanized || "",
+            simplified: result.simplified || "",
+            professional: result.professional || "",
+          }));
+        }
+      });
+    };
 
-  const handleCopy = () => {
-    if (!activeContent) return;
-    navigator.clipboard.writeText(activeContent);
-    toast({ title: "Copied to clipboard!" });
-  };
-
-  const handleDownload = () => {
-    if (!activeContent) return;
-    const blob = new Blob([activeContent], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${activeTab}_output.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  };
-
-  return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
-        <div className="grid gap-8 lg:grid-cols-2">
-          <Card className="flex flex-col">
-            <CardHeader>
-              <CardTitle className="font-headline">Your Text</CardTitle>
-              <CardDescription>
-                Enter the text you want to humanize.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-1 flex-col gap-4">
-              <FormField
-                control={form.control}
-                name="text"
-                render={({ field }) => (
-                  <FormItem className="flex flex-1 flex-col">
-                    <FormControl>
-                      <Textarea
-                        placeholder="Humanize this text with perfect originality, natural flow, and human emotion while keeping the meaning the same..."
-                        className="flex-1 resize-none"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <FormField
-                  control={form.control}
-                  name="style"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Style</FormLabel>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select a style" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {styleOptions.map((style) => (
-                            <SelectItem key={style} value={style}>
-                              {style}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                    control={form.control}
-                    name="length"
-                    render={({ field }) => (
-                        <FormItem className="space-y-3">
-                        <FormLabel>Length</FormLabel>
-                        <FormControl>
-                            <RadioGroup
-                            onValueChange={field.onChange}
-                            defaultValue={field.value}
-                            className="flex items-center space-x-4"
-                            >
-                            <FormItem className="flex items-center space-x-2 space-y-0">
-                                <FormControl>
-                                <RadioGroupItem value="shorter" />
-                                </FormControl>
-                                <FormLabel className="font-normal">Shorter</FormLabel>
-                            </FormItem>
-                            <FormItem className="flex items-center space-x-2 space-y-0">
-                                <FormControl>
-                                <RadioGroupItem value="same" />
-                                </FormControl>
-                                <FormLabel className="font-normal">Same</FormLabel>
-                            </FormItem>
-                            <FormItem className="flex items-center space-x-2 space-y-0">
-                                <FormControl>
-                                <RadioGroupItem value="longer" />
-                                </FormControl>
-                                <FormLabel className="font-normal">Longer</FormLabel>
-                            </FormItem>
-                            </RadioGroup>
-                        </FormControl>
-                        </FormItem>
-                    )}
-                 />
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <FormField
-                  control={form.control}
-                  name="creativity"
-                  render={({ field: { value, onChange } }) => (
-                    <FormItem>
-                      <FormLabel>Creativity: {value}</FormLabel>
-                      <FormControl>
-                        <Slider
-                          value={[value]}
-                          onValueChange={(vals) => onChange(vals[0])}
-                          max={1}
-                          step={0.1}
-                        />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="tone"
-                  render={({ field: { value, onChange } }) => (
-                    <FormItem>
-                      <FormLabel>Tone: {value}</FormLabel>
-                      <FormControl>
-                        <Slider
-                           value={[value]}
-                           onValueChange={(vals) => onChange(vals[0])}
-                          max={1}
-                          step={0.1}
-                        />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
-              </div>
-              <Accordion type="single" collapsible>
-                <AccordionItem value="extra-features">
-                  <AccordionTrigger className="text-sm font-medium">
-                    Extra Features
-                  </AccordionTrigger>
-                  <AccordionContent className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
-                    {extraFeatures.map((feature) => (
-                      <FormField
-                        key={feature.id}
-                        control={form.control}
-                        name={feature.id}
-                        render={({ field }) => (
-                          <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm">
-                            <FormControl>
-                              <Checkbox
-                                checked={field.value}
-                                onCheckedChange={field.onChange}
-                              />
-                            </FormControl>
-                            <div className="space-y-1 leading-none">
-                              <FormLabel className="flex items-center gap-2">
-                                <feature.icon className="h-4 w-4" />
-                                {feature.label}
-                              </FormLabel>
-                            </div>
-                          </FormItem>
-                        )}
-                      />
-                    ))}
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </CardContent>
-            <CardFooter>
-              <Button type="submit" className="w-full" disabled={isPending}>
-                {isPending ? "Humanizing..." : "Humanize Text"}
-              </Button>
-            </CardFooter>
-          </Card>
-          <Card>
-            <CardHeader className="flex-row items-center justify-between">
-              <div>
-                <CardTitle className="font-headline">Output</CardTitle>
-                <CardDescription>
-                  Your humanized text will appear here.
-                </CardDescription>
-              </div>
-              <div className="flex items-center gap-2">
-                <Button variant="outline" size="icon" onClick={handleCopy} disabled={!activeContent || isPending}>
-                  <Copy className="h-4 w-4" />
-                </Button>
-                <Button variant="outline" size="icon" onClick={handleDownload} disabled={!activeContent || isPending}>
-                  <Download className="h-4 w-4" />
-                </Button>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <Tabs
-                defaultValue="humanized"
-                className="w-full"
-                onValueChange={setActiveTab}
-              >
-                <TabsList className="grid w-full grid-cols-3">
-                  <TabsTrigger value="humanized">Humanized</TabsTrigger>
-                  <TabsTrigger value="simplified">Simplified</TabsTrigger>
-                  <TabsTrigger value="professional">Professional</TabsTrigger>
-                </TabsList>
-                <div className="mt-4 min-h-[400px] rounded-md border bg-muted/50 p-4">
-                  {isPending ? (
-                     <div className="space-y-3">
-                        <Skeleton className="h-4 w-full" />
-                        <Skeleton className="h-4 w-full" />
-                        <Skeleton className="h-4 w-4/5" />
-                        <Skeleton className="h-4 w-full" />
-                        <Skeleton className="h-4 w-3/4" />
-                     </div>
-                  ) : (
-                    <>
-                        <TabsContent value="humanized" className="mt-0">
-                            {outputs.humanized || <OutputPlaceholder />}
-                        </TabsContent>
-                        <TabsContent value="simplified" className="mt-0">
-                            {outputs.simplified || <OutputPlaceholder />}
-                        </TabsContent>
-                        <TabsContent value="professional" className="mt-0">
-                            {outputs.professional || <OutputPlaceholder />}
-                        </TabsContent>
-                    </>
-                  )}
-                </div>
-              </Tabs>
-            </CardContent>
-          </Card>
-        </div>
-      </form>
-    </Form>
-  );
-}
-
-function OutputPlaceholder() {
+    const onEmailSubmit = (values: EmailFormValues) => {
+        startTransition(async () => {
+          setOutputs(prev => ({ ...prev, email: "" }));
+          const result = await writeEmailAction(values);
+    
+          if (result.error) {
+            toast({
+              variant: "destructive",
+              title: "An error occurred",
+              description: result.error,
+            });
+          } else {
+            setOutputs(prev => ({
+              ...prev,
+              email: result.emailContent || "",
+            }));
+          }
+        });
+      };
+  
+    const activeContent = outputs[activeOutputTab as keyof typeof outputs] || "";
+  
+    const handleCopy = () => {
+      if (!activeContent) return;
+      navigator.clipboard.writeText(activeContent);
+      toast({ title: "Copied to clipboard!" });
+    };
+  
+    const handleDownload = () => {
+      if (!activeContent) return;
+      const blob = new Blob([activeContent], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${activeOutputTab}_output.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+  
     return (
-        <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
-            <Bot className="h-12 w-12 mb-4"/>
-            <p className="text-sm">Your generated text will appear here once you humanize your input.</p>
+        <div className="grid gap-8 lg:grid-cols-2">
+            <Card className="flex flex-col">
+                <Tabs defaultValue="humanizer" onValueChange={setActiveFeatureTab} className="w-full">
+                    <CardHeader>
+                        <TabsList className="grid w-full grid-cols-2">
+                            <TabsTrigger value="humanizer">Humanizer</TabsTrigger>
+                            <TabsTrigger value="email">Write Email</TabsTrigger>
+                        </TabsList>
+                    </CardHeader>
+                    <TabsContent value="humanizer">
+                        <Form {...humanizerForm}>
+                            <form onSubmit={humanizerForm.handleSubmit(onHumanizerSubmit)}>
+                                <CardContent className="flex flex-1 flex-col gap-4">
+                                <FormField
+                                    control={humanizerForm.control}
+                                    name="text"
+                                    render={({ field }) => (
+                                    <FormItem className="flex flex-1 flex-col">
+                                        <FormLabel>Your Text</FormLabel>
+                                        <FormControl>
+                                        <Textarea
+                                            placeholder="Humanize this text with perfect originality, natural flow, and human emotion while keeping the meaning the same..."
+                                            className="flex-1 resize-none min-h-[150px]"
+                                            {...field}
+                                        />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                    )}
+                                />
+                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                    <FormField
+                                    control={humanizerForm.control}
+                                    name="style"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                        <FormLabel>Style</FormLabel>
+                                        <Select
+                                            onValueChange={field.onChange}
+                                            defaultValue={field.value}
+                                        >
+                                            <FormControl>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder="Select a style" />
+                                            </SelectTrigger>
+                                            </FormControl>
+                                            <SelectContent>
+                                            {styleOptions.map((style) => (
+                                                <SelectItem key={style} value={style}>
+                                                {style}
+                                                </SelectItem>
+                                            ))}
+                                            </SelectContent>
+                                        </Select>
+                                        </FormItem>
+                                    )}
+                                    />
+                                    <FormField
+                                        control={humanizerForm.control}
+                                        name="length"
+                                        render={({ field }) => (
+                                            <FormItem className="space-y-3">
+                                            <FormLabel>Length</FormLabel>
+                                            <FormControl>
+                                                <RadioGroup
+                                                onValueChange={field.onChange}
+                                                defaultValue={field.value}
+                                                className="flex items-center space-x-4"
+                                                >
+                                                <FormItem className="flex items-center space-x-2 space-y-0">
+                                                    <FormControl>
+                                                    <RadioGroupItem value="shorter" />
+                                                    </FormControl>
+                                                    <FormLabel className="font-normal">Shorter</FormLabel>
+                                                </FormItem>
+                                                <FormItem className="flex items-center space-x-2 space-y-0">
+                                                    <FormControl>
+                                                    <RadioGroupItem value="same" />
+                                                    </FormControl>
+                                                    <FormLabel className="font-normal">Same</FormLabel>
+                                                </FormItem>
+                                                <FormItem className="flex items-center space-x-2 space-y-0">
+                                                    <FormControl>
+                                                    <RadioGroupItem value="longer" />
+                                                    </FormControl>
+                                                    <FormLabel className="font-normal">Longer</FormLabel>
+                                                </FormItem>
+                                                </RadioGroup>
+                                            </FormControl>
+                                            </FormItem>
+                                        )}
+                                    />
+                                </div>
+                    
+                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                    <FormField
+                                    control={humanizerForm.control}
+                                    name="creativity"
+                                    render={({ field: { value, onChange } }) => (
+                                        <FormItem>
+                                        <FormLabel>Creativity: {value}</FormLabel>
+                                        <FormControl>
+                                            <Slider
+                                            value={[value]}
+                                            onValueChange={(vals) => onChange(vals[0])}
+                                            max={1}
+                                            step={0.1}
+                                            />
+                                        </FormControl>
+                                        </FormItem>
+                                    )}
+                                    />
+                                    <FormField
+                                    control={humanizerForm.control}
+                                    name="tone"
+                                    render={({ field: { value, onChange } }) => (
+                                        <FormItem>
+                                        <FormLabel>Tone: {value}</FormLabel>
+                                        <FormControl>
+                                            <Slider
+                                            value={[value]}
+                                            onValueChange={(vals) => onChange(vals[0])}
+                                            max={1}
+                                            step={0.1}
+                                            />
+                                        </FormControl>
+                                        </FormItem>
+                                    )}
+                                    />
+                                </div>
+                                <Accordion type="single" collapsible>
+                                    <AccordionItem value="extra-features">
+                                    <AccordionTrigger className="text-sm font-medium">
+                                        Extra Features
+                                    </AccordionTrigger>
+                                    <AccordionContent className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
+                                        {extraFeatures.map((feature) => (
+                                        <FormField
+                                            key={feature.id}
+                                            control={humanizerForm.control}
+                                            name={feature.id}
+                                            render={({ field }) => (
+                                            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm">
+                                                <FormControl>
+                                                <Checkbox
+                                                    checked={field.value}
+                                                    onCheckedChange={field.onChange}
+                                                />
+                                                </FormControl>
+                                                <div className="space-y-1 leading-none">
+                                                <FormLabel className="flex items-center gap-2">
+                                                    <feature.icon className="h-4 w-4" />
+                                                    {feature.label}
+                                                </FormLabel>
+                                                </div>
+                                            </FormItem>
+                                            )}
+                                        />
+                                        ))}
+                                    </AccordionContent>
+                                    </AccordionItem>
+                                </Accordion>
+                                </CardContent>
+                                <CardFooter>
+                                    <Button type="submit" className="w-full" disabled={isPending}>
+                                        {isPending ? "Humanizing..." : "Humanize Text"}
+                                    </Button>
+                                </CardFooter>
+                            </form>
+                        </Form>
+                    </TabsContent>
+                    <TabsContent value="email">
+                        <Form {...emailForm}>
+                            <form onSubmit={emailForm.handleSubmit(onEmailSubmit)}>
+                                <CardContent className="flex flex-1 flex-col gap-4">
+                                    <FormField
+                                        control={emailForm.control}
+                                        name="topic"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>Topic</FormLabel>
+                                                <FormControl>
+                                                    <Input placeholder="e.g., Follow-up on our meeting" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={emailForm.control}
+                                        name="recipient"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>Recipient</FormLabel>
+                                                <FormControl>
+                                                    <Input placeholder="e.g., A potential client" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={emailForm.control}
+                                        name="tone"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                            <FormLabel>Tone</FormLabel>
+                                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                                <FormControl>
+                                                <SelectTrigger>
+                                                    <SelectValue placeholder="Select a tone" />
+                                                </SelectTrigger>
+                                                </FormControl>
+                                                <SelectContent>
+                                                {emailToneOptions.map((tone) => (
+                                                    <SelectItem key={tone} value={tone}>
+                                                    {tone}
+                                                    </SelectItem>
+                                                ))}
+                                                </SelectContent>
+                                            </Select>
+                                            </FormItem>
+                                        )}
+                                        />
+                                </CardContent>
+                                <CardFooter>
+                                    <Button type="submit" className="w-full" disabled={isPending}>
+                                        {isPending ? "Writing..." : "Write Email"}
+                                    </Button>
+                                </CardFooter>
+                            </form>
+                        </Form>
+                    </TabsContent>
+                </Tabs>
+            </Card>
+            <Card>
+                <CardHeader className="flex-row items-center justify-between">
+                <div>
+                    <CardTitle className="font-headline">Output</CardTitle>
+                    <CardDescription>
+                    Your generated text will appear here.
+                    </CardDescription>
+                </div>
+                <div className="flex items-center gap-2">
+                    <Button variant="outline" size="icon" onClick={handleCopy} disabled={!activeContent || isPending}>
+                    <Copy className="h-4 w-4" />
+                    </Button>
+                    <Button variant="outline" size="icon" onClick={handleDownload} disabled={!activeContent || isPending}>
+                    <Download className="h-4 w-4" />
+                    </Button>
+                </div>
+                </CardHeader>
+                <CardContent>
+                {activeFeatureTab === 'humanizer' ? (
+                    <Tabs
+                        defaultValue="humanized"
+                        className="w-full"
+                        onValueChange={setActiveOutputTab}
+                    >
+                        <TabsList className="grid w-full grid-cols-3">
+                        <TabsTrigger value="humanized">Humanized</TabsTrigger>
+                        <TabsTrigger value="simplified">Simplified</TabsTrigger>
+                        <TabsTrigger value="professional">Professional</TabsTrigger>
+                        </TabsList>
+                        <div className="mt-4 min-h-[400px] rounded-md border bg-muted/50 p-4">
+                        {isPending ? (
+                            <div className="space-y-3">
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-4 w-4/5" />
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-4 w-3/4" />
+                            </div>
+                        ) : (
+                            <>
+                                <TabsContent value="humanized" className="mt-0">
+                                    {outputs.humanized || <OutputPlaceholder type="humanizer" />}
+                                </TabsContent>
+                                <TabsContent value="simplified" className="mt-0">
+                                    {outputs.simplified || <OutputPlaceholder type="humanizer" />}
+                                </TabsContent>
+                                <TabsContent value="professional" className="mt-0">
+                                    {outputs.professional || <OutputPlaceholder type="humanizer" />}
+                                </TabsContent>
+                            </>
+                        )}
+                        </div>
+                    </Tabs>
+                ) : (
+                    <div className="mt-4 min-h-[400px] rounded-md border bg-muted/50 p-4">
+                        {isPending ? (
+                            <div className="space-y-3">
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-4 w-4/5" />
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-4 w-3/4" />
+                            </div>
+                        ) : (
+                           outputs.email || <OutputPlaceholder type="email" />
+                        )}
+                    </div>
+                )}
+                </CardContent>
+            </Card>
         </div>
-    )
-}
+    );
+  }
+  
+  function OutputPlaceholder({ type }: { type: 'humanizer' | 'email' }) {
+      if (type === 'email') {
+        return (
+            <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
+                <Mail className="h-12 w-12 mb-4"/>
+                <p className="text-sm">Your generated email will appear here once you provide the details.</p>
+            </div>
+        )
+      }
+      return (
+          <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
+              <Bot className="h-12 w-12 mb-4"/>
+              <p className="text-sm">Your generated text will appear here once you humanize your input.</p>
+          </div>
+      )
+  }

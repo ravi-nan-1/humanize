@@ -3,6 +3,7 @@
 import { humanizeText, type HumanizeTextInput } from '@/ai/flows/humanize-text';
 import { simplifyComplexText } from '@/ai/flows/simplify-complex-text';
 import { adjustTextTone } from '@/ai/flows/adjust-text-tone';
+import { writeEmail } from '@/ai/flows/write-email';
 import { z } from 'zod';
 
 const HumanizeTextInputSchema = z.object({
@@ -65,4 +66,32 @@ export async function humanizeAll(input: HumanizeAllInput) {
         professional: null,
     };
   }
+}
+
+const WriteEmailInputSchema = z.object({
+    topic: z.string().min(1, 'Topic is required.'),
+    recipient: z.string().min(1, 'Recipient is required.'),
+    tone: z.enum(['Professional', 'Casual', 'Friendly', 'Formal']),
+});
+
+type WriteEmailActionInput = z.infer<typeof WriteEmailInputSchema>;
+
+export async function writeEmailAction(input: WriteEmailActionInput) {
+    try {
+        const validatedInput = WriteEmailInputSchema.parse(input);
+        const result = await writeEmail(validatedInput);
+        return {
+            emailContent: result.emailContent,
+            error: null,
+        };
+    } catch (e) {
+        console.error(e);
+        if (e instanceof z.ZodError) {
+            return { error: 'Invalid input provided. Please check the form and try again.', emailContent: null };
+        }
+        return {
+            error: 'An unexpected error occurred while processing your request. Please try again later.',
+            emailContent: null,
+        };
+    }
 }
