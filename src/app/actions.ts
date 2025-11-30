@@ -6,7 +6,7 @@ import { simplifyComplexText } from '@/ai/flows/simplify-complex-text';
 import { adjustTextTone } from '@/ai/flows/adjust-text-tone';
 import { writeEmail } from '@/ai/flows/write-email';
 import { z } from 'zod';
-import { translateText } from '@/ai/flows/translate-text';
+import { translateText, type TranslateTextOutput } from '@/ai/flows/translate-text';
 
 const HumanizeTextInputSchema = z.object({
     text: z.string(),
@@ -41,6 +41,15 @@ const HumanizeTextInputSchema = z.object({
 
 type HumanizeAllInput = z.infer<typeof HumanizeTextInputSchema>;
 
+// Helper to safely translate text
+async function safeTranslate(text: string | null | undefined, language: string): Promise<TranslateTextOutput> {
+    if (!text || !text.trim()) {
+        return Promise.resolve({ translatedText: '' });
+    }
+    return translateText({ text, language });
+}
+
+
 export async function humanizeAll(input: HumanizeAllInput) {
   try {
     const validatedInput = HumanizeTextInputSchema.parse(input);
@@ -51,15 +60,15 @@ export async function humanizeAll(input: HumanizeAllInput) {
       adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
     ]);
 
-    let humanized = humanizedResult?.humanizedVersion || '';
-    let simplified = simplifiedResult?.simplifiedText || '';
-    let professional = professionalResult?.rewrittenText || '';
+    let humanized = humanizedResult?.humanizedVersion;
+    let simplified = simplifiedResult?.simplifiedText;
+    let professional = professionalResult?.rewrittenText;
 
     if (validatedInput.language && validatedInput.language !== 'en') {
         const [translatedHumanized, translatedSimplified, translatedProfessional] = await Promise.all([
-            humanized ? translateText({ text: humanized, language: validatedInput.language }) : Promise.resolve({ translatedText: '' }),
-            simplified ? translateText({ text: simplified, language: validatedInput.language }) : Promise.resolve({ translatedText: '' }),
-            professional ? translateText({ text: professional, language: validatedInput.language }) : Promise.resolve({ translatedText: '' }),
+            safeTranslate(humanized, validatedInput.language),
+            safeTranslate(simplified, validatedInput.language),
+            safeTranslate(professional, validatedInput.language),
         ]);
         humanized = translatedHumanized.translatedText;
         simplified = translatedSimplified.translatedText;
@@ -68,9 +77,9 @@ export async function humanizeAll(input: HumanizeAllInput) {
 
 
     return {
-      humanized: humanized,
-      simplified: simplified,
-      professional: professional,
+      humanized: humanized || '',
+      simplified: simplified || '',
+      professional: professional || '',
       error: null,
     };
   } catch (e) {
