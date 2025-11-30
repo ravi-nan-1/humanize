@@ -1,12 +1,12 @@
 
 'use server';
 
-import { humanizeText, type HumanizeTextInput } from '@/ai/flows/humanize-text';
+import { humanizeText } from '@/ai/flows/humanize-text';
 import { simplifyComplexText } from '@/ai/flows/simplify-complex-text';
 import { adjustTextTone } from '@/ai/flows/adjust-text-tone';
 import { writeEmail } from '@/ai/flows/write-email';
 import { z } from 'zod';
-import { translateText, type TranslateTextOutput } from '@/ai/flows/translate-text';
+import { translateText } from '@/ai/flows/translate-text';
 
 const HumanizeTextInputSchema = z.object({
     text: z.string(),
@@ -42,7 +42,7 @@ const HumanizeTextInputSchema = z.object({
 type HumanizeAllInput = z.infer<typeof HumanizeTextInputSchema>;
 
 async function safeTranslate(text: string | null | undefined, language: string): Promise<string> {
-    if (!text || !text.trim()) {
+    if (!text || !text.trim() || language === 'en') {
         return text || '';
     }
     try {
@@ -59,26 +59,25 @@ export async function humanizeAll(input: HumanizeAllInput) {
   try {
     const validatedInput = HumanizeTextInputSchema.parse(input);
 
-    const results = await Promise.allSettled([
+    const [humanizedResult, simplifiedResult, professionalResult] = await Promise.all([
       humanizeText(validatedInput),
       simplifyComplexText({ text: validatedInput.text }),
       adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
     ]);
 
-    let humanized = results[0].status === 'fulfilled' ? results[0].value?.humanizedVersion || '' : '';
-    let simplified = results[1].status === 'fulfilled' ? results[1].value?.simplifiedText || '' : '';
-    let professional = results[2].status === 'fulfilled' ? results[2].value?.rewrittenText || '' : '';
+    let humanized = humanizedResult?.humanizedVersion || '';
+    let simplified = simplifiedResult?.simplifiedText || '';
+    let professional = professionalResult?.rewrittenText || '';
     
     if (validatedInput.language && validatedInput.language !== 'en') {
-        const translationResults = await Promise.allSettled([
+        const [translatedHumanized, translatedSimplified, translatedProfessional] = await Promise.all([
             safeTranslate(humanized, validatedInput.language),
             safeTranslate(simplified, validatedInput.language),
             safeTranslate(professional, validatedInput.language),
         ]);
-
-        humanized = translationResults[0].status === 'fulfilled' ? translationResults[0].value : humanized;
-        simplified = translationResults[1].status === 'fulfilled' ? translationResults[1].value : simplified;
-        professional = translationResults[2].status === 'fulfilled' ? translationResults[2].value : professional;
+        humanized = translatedHumanized;
+        simplified = translatedSimplified;
+        professional = translatedProfessional;
     }
 
     return {
@@ -113,7 +112,7 @@ type WriteEmailActionInput = z.infer<typeof WriteEmailInputSchema>;
 
 export async function writeEmailAction(input: WriteEmailActionInput) {
     try {
-        const validatedInput = WriteEmailInputSchema.parse(input);
+        const validatedInput = WriteEmail_InputSchema.parse(input);
         const result = await writeEmail(validatedInput);
 
         let emailContent = result?.emailContent;
