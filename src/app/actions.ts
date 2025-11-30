@@ -1,7 +1,7 @@
 
 'use server';
 
-import { humanizeText } from '@/ai/flows/humanize-text';
+import { humanizeText, type HumanizeTextInput } from '@/ai/flows/humanize-text';
 import { simplifyComplexText } from '@/ai/flows/simplify-complex-text';
 import { adjustTextTone } from '@/ai/flows/adjust-text-tone';
 import { writeEmail } from '@/ai/flows/write-email';

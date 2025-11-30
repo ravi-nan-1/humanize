@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useState, useTransition, useEffect } from "react";
@@ -210,6 +209,7 @@ export function HumanizerForm() {
             title: "An error occurred",
             description: result.error,
           });
+          setOutputs({ humanized: '', simplified: '', professional: '', email: '' });
         } else {
           setOutputs(prev => ({
             ...prev,
@@ -590,6 +590,3 @@ export function HumanizerForm() {
           </div>
       )
   }
-
-
-    
