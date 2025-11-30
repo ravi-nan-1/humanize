@@ -41,16 +41,16 @@ const HumanizeTextInputSchema = z.object({
 
 type HumanizeAllInput = z.infer<typeof HumanizeTextInputSchema>;
 
-// Helper to safely translate text
-async function safeTranslate(text: string | null | undefined, language: string): Promise<TranslateTextOutput> {
+async function safeTranslate(text: string | null | undefined, language: string): Promise<string> {
     if (!text || !text.trim()) {
-        return Promise.resolve({ translatedText: text || '' });
+        return text || '';
     }
     try {
-        return await translateText({ text, language });
+        const result = await translateText({ text, language });
+        return result.translatedText;
     } catch (e) {
         console.error(`Translation failed for text:`, e);
-        return { translatedText: text }; // Return original text if translation fails
+        return text; 
     }
 }
 
@@ -59,46 +59,42 @@ export async function humanizeAll(input: HumanizeAllInput) {
   try {
     const validatedInput = HumanizeTextInputSchema.parse(input);
 
-    const [humanizedResult, simplifiedResult, professionalResult] = await Promise.all([
-      humanizeText(validatedInput).catch(e => { console.error("Error in humanizeText:", e); return null; }),
-      simplifyComplexText({ text: validatedInput.text }).catch(e => { console.error("Error in simplifyComplexText:", e); return null; }),
-      adjustTextTone({ text: validatedInput.text, tone: 'Professional' }).catch(e => { console.error("Error in adjustTextTone:", e); return null; })
+    const results = await Promise.allSettled([
+      humanizeText(validatedInput),
+      simplifyComplexText({ text: validatedInput.text }),
+      adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
     ]);
 
-    let humanized = humanizedResult?.humanizedVersion || '';
-    let simplified = simplifiedResult?.simplifiedText || '';
-    let professional = professionalResult?.rewrittenText || '';
-
+    let humanized = results[0].status === 'fulfilled' ? results[0].value?.humanizedVersion || '' : '';
+    let simplified = results[1].status === 'fulfilled' ? results[1].value?.simplifiedText || '' : '';
+    let professional = results[2].status === 'fulfilled' ? results[2].value?.rewrittenText || '' : '';
+    
     if (validatedInput.language && validatedInput.language !== 'en') {
-        const [translatedHumanized, translatedSimplified, translatedProfessional] = await Promise.all([
+        const translationResults = await Promise.allSettled([
             safeTranslate(humanized, validatedInput.language),
             safeTranslate(simplified, validatedInput.language),
             safeTranslate(professional, validatedInput.language),
         ]);
-        humanized = translatedHumanized.translatedText;
-        simplified = translatedSimplified.translatedText;
-        professional = translatedProfessional.translatedText;
-    }
 
+        humanized = translationResults[0].status === 'fulfilled' ? translationResults[0].value : humanized;
+        simplified = translationResults[1].status === 'fulfilled' ? translationResults[1].value : simplified;
+        professional = translationResults[2].status === 'fulfilled' ? translationResults[2].value : professional;
+    }
 
     return {
-      humanized: humanized,
-      simplified: simplified,
-      professional: professional,
+      humanized,
+      simplified,
+      professional,
       error: null,
     };
+
   } catch (e) {
     console.error("Error in humanizeAll:", e);
-    if (e instanceof z.ZodError) {
-        return { 
-            error: 'Invalid input provided. Please check the form and try again.',
-            humanized: '',
-            simplified: '',
-            professional: '',
-        };
-    }
+    const errorMessage = e instanceof z.ZodError 
+        ? 'Invalid input provided. Please check the form and try again.'
+        : 'An unexpected error occurred while processing your request. Please try again later.';
     return { 
-        error: 'An unexpected error occurred while processing your request. Please try again later.',
+        error: errorMessage,
         humanized: '',
         simplified: '',
         professional: '',
@@ -123,8 +119,7 @@ export async function writeEmailAction(input: WriteEmailActionInput) {
         let emailContent = result?.emailContent;
 
         if (validatedInput.language && validatedInput.language !== 'en' && emailContent) {
-            const translatedResult = await safeTranslate(emailContent, validatedInput.language);
-            emailContent = translatedResult.translatedText;
+            emailContent = await safeTranslate(emailContent, validatedInput.language);
         }
 
         return {

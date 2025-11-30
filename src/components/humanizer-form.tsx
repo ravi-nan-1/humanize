@@ -213,9 +213,9 @@ export function HumanizerForm() {
         } else {
           setOutputs(prev => ({
             ...prev,
-            humanized: result.humanized || "",
-            simplified: result.simplified || "",
-            professional: result.professional || "",
+            humanized: result.humanized,
+            simplified: result.simplified,
+            professional: result.professional,
           }));
           setActiveOutputTab('humanized');
         }
