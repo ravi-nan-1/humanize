@@ -59,15 +59,15 @@ export async function humanizeAll(input: HumanizeAllInput) {
   try {
     const validatedInput = HumanizeTextInputSchema.parse(input);
 
-    const [humanizedResult, simplifiedResult, professionalResult] = await Promise.all([
+    const results = await Promise.allSettled([
       humanizeText(validatedInput),
       simplifyComplexText({ text: validatedInput.text }),
       adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
     ]);
 
-    let humanized = humanizedResult?.humanizedVersion || '';
-    let simplified = simplifiedResult?.simplifiedText || '';
-    let professional = professionalResult?.rewrittenText || '';
+    let humanized = results[0].status === 'fulfilled' ? results[0].value.humanizedVersion : '';
+    let simplified = results[1].status === 'fulfilled' ? results[1].value.simplifiedText : '';
+    let professional = results[2].status === 'fulfilled' ? results[2].value.rewrittenText : '';
     
     if (validatedInput.language && validatedInput.language !== 'en') {
         const [translatedHumanized, translatedSimplified, translatedProfessional] = await Promise.all([
@@ -112,7 +112,7 @@ type WriteEmailActionInput = z.infer<typeof WriteEmailInputSchema>;
 
 export async function writeEmailAction(input: WriteEmailActionInput) {
     try {
-        const validatedInput = WriteEmail_InputSchema.parse(input);
+        const validatedInput = WriteEmailInputSchema.parse(input);
         const result = await writeEmail(validatedInput);
 
         let emailContent = result?.emailContent;
