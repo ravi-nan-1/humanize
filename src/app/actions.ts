@@ -60,34 +60,33 @@ export async function humanizeAll(input: HumanizeAllInput) {
     const validatedInput = HumanizeTextInputSchema.parse(input);
 
     const [humanizeResult, simplifyResult, professionalResult] = await Promise.allSettled([
-      humanizeText({ text: validatedInput.text, style: validatedInput.style }),
-      simplifyComplexText({ text: validatedInput.text }),
-      adjustTextTone({ text: validatedInput.text, tone: 'Professional' })
+      humanizeText(validatedInput),
+      simplifyComplexText({ text: validatedInput.text, length: validatedInput.length, creativity: validatedInput.creativity }),
+      adjustTextTone({ ...validatedInput, tone: 'Professional' })
     ]);
 
     let humanized = validatedInput.text;
     if (humanizeResult.status === 'fulfilled' && humanizeResult.value?.humanizedVersion) {
         humanized = humanizeResult.value.humanizedVersion;
     } else {
-        console.error("Humanize text failed:", humanizeResult.status === 'rejected' ? humanizeResult.reason : 'No text');
-        // If the primary humanization fails, we still return the original text for all fields, but with an error.
+        const reason = humanizeResult.status === 'rejected' ? humanizeResult.reason : 'Unknown error';
+        console.error("Humanize text failed:", reason);
         return { 
-            error: `Humanization failed: ${humanizeResult.status === 'rejected' ? humanizeResult.reason : 'Unknown error'}`,
+            error: `Humanization failed: ${reason}`,
             humanized: input.text,
             simplified: input.text,
             professional: input.text,
         };
     }
     
-    // Fallback logic: if a specific call fails, use the (successful) humanized version.
-    let simplified = humanizeResult.status === 'fulfilled' ? humanized : validatedInput.text;
+    let simplified = humanized;
     if (simplifyResult.status === 'fulfilled' && simplifyResult.value?.simplifiedText) {
         simplified = simplifyResult.value.simplifiedText;
     } else {
         console.error("Simplify text failed, using fallback:", simplifyResult.status === 'rejected' ? simplifyResult.reason : 'No text');
     }
 
-    let professional = humanizeResult.status === 'fulfilled' ? humanized : validatedInput.text;
+    let professional = humanized;
     if (professionalResult.status === 'fulfilled' && professionalResult.value?.rewrittenText) {
         professional = professionalResult.value.rewrittenText;
     } else {

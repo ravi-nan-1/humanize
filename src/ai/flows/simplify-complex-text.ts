@@ -14,6 +14,8 @@ import {z} from 'genkit';
 
 const SimplifyComplexTextInputSchema = z.object({
   text: z.string().describe('The complex text to simplify.'),
+  length: z.enum(['same', 'shorter', 'longer']).describe('The desired length of the rewritten text.'),
+  creativity: z.number().min(0).max(1).describe('The creativity level for rewriting the text. 0 is deterministic, 1 is very creative.'),
 });
 export type SimplifyComplexTextInput = z.infer<
   typeof SimplifyComplexTextInputSchema
@@ -39,7 +41,11 @@ const prompt = ai.definePrompt({
   model: 'googleai/gemini-2.0-flash',
   prompt: `You are an expert in simplifying complex text. Your goal is to take the input text and rewrite it in a way that is easier to understand, while maintaining the original meaning.
 
-Original Text: {{{text}}}
+- Adjust the length to be {{{length}}} than the original.
+- Use a creativity level of {{{creativity}}} (where 1 is most creative).
+
+Original Text:
+{{{text}}}
 
 Simplified Text:`,
 });
