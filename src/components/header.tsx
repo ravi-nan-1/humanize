@@ -41,6 +41,7 @@ export default function Header() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const currentLang = searchParams.get('lang') || 'en';
 
   const handleLanguageChange = (lang: string) => {
     const current = new URLSearchParams(Array.from(searchParams.entries()));
@@ -50,12 +51,14 @@ export default function Header() {
     router.push(`${pathname}${query}`);
   };
   
-  const currentLang = searchParams.get('lang') || 'en';
+  const getLinkHref = (href: string) => {
+    return currentLang !== 'en' ? `${href}?lang=${currentLang}` : href;
+  }
 
   return (
     <header className="sticky top-0 z-50 flex h-16 w-full items-center justify-between border-b bg-card px-4 md:px-6 lg:px-8">
       <div className="flex items-center gap-4">
-        <Link href="/" className="flex items-center gap-3">
+        <Link href={getLinkHref('/')} className="flex items-center gap-3">
           <Bot className="h-8 w-8 text-primary" />
           <h1 className="hidden font-headline text-xl font-bold tracking-tight text-foreground sm:block md:text-2xl">
             AI Humanizer Pro
@@ -63,8 +66,8 @@ export default function Header() {
         </Link>
          <nav className="hidden items-center gap-4 md:flex">
             {navLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="text-sm font-medium text-muted-foreground hover:text-foreground">
-                    {link.label}
+                <Link key={link.href} href={getLinkHref(link.href)} className="text-sm font-medium text-muted-foreground hover:text-foreground">
+                    {translations[currentLang]?.nav?.[link.label.toLowerCase() as keyof typeof translations.en.nav] || link.label}
                 </Link>
             ))}
         </nav>
@@ -97,7 +100,7 @@ export default function Header() {
                 </SheetTrigger>
                 <SheetContent side="right">
                     <div className="grid gap-4 p-4">
-                        <Link href="/" className="flex items-center gap-3">
+                        <Link href={getLinkHref('/')} className="flex items-center gap-3">
                             <Bot className="h-8 w-8 text-primary" />
                             <span className="font-headline text-xl font-bold">AI Humanizer Pro</span>
                         </Link>
@@ -105,10 +108,10 @@ export default function Header() {
                             {navLinks.map((link) => (
                                 <Link
                                 key={link.href}
-                                href={link.href}
+                                href={getLinkHref(link.href)}
                                 className="flex w-full items-center py-2 text-lg font-semibold"
                                 >
-                                {link.label}
+                                {translations[currentLang]?.nav?.[link.label.toLowerCase() as keyof typeof translations.en.nav] || link.label}
                                 </Link>
                             ))}
                         </nav>

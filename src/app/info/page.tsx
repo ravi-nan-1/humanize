@@ -1,7 +1,6 @@
 
 'use client';
 
-import Header from '@/components/header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Check, X, Sparkles, Bot, Rocket, ShieldCheck, HelpCircle } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
@@ -20,9 +19,7 @@ export default function InfoPage() {
     const t = translations[lang]?.info || translations['en'].info;
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
-      <Header />
-      <main className="flex-1 p-4 md:p-6 lg:p-8">
+    <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-5xl space-y-16">
           <div className="text-center">
             <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -96,8 +93,5 @@ export default function InfoPage() {
 
         </div>
       </main>
-    </div>
   );
 }
-
-    

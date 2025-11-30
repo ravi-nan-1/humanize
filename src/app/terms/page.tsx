@@ -1,7 +1,6 @@
 
 'use client';
 
-import Header from '@/components/header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Scale, ShieldBan, ShieldCheck, BookCopy, ServerCrash, CreditCard, RefreshCcw, Mail } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
@@ -15,9 +14,7 @@ export default function TermsPage() {
     const t = translations[lang]?.terms || translations['en'].terms;
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
-      <Header />
-      <main className="flex-1 p-4 md:p-6 lg:p-8">
+    <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-4xl space-y-12">
             <div className="text-center">
                 <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -63,8 +60,5 @@ export default function TermsPage() {
 
         </div>
       </main>
-    </div>
   );
 }
-
-    

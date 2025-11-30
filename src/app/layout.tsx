@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import Footer from '@/components/footer';
 import { Suspense } from 'react';
+import Header from '@/components/header';
 
 export const metadata: Metadata = {
   title: 'AI Humanizer Pro',
@@ -23,6 +24,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased flex flex-col min-h-screen">
         <Suspense fallback={<div>Loading...</div>}>
+            <Header />
             {children}
         </Suspense>
         <Footer />

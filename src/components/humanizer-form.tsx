@@ -8,6 +8,7 @@ import * as z from "zod";
 import { humanizeAll, writeEmailAction } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { useSearchParams } from 'next/navigation';
+import { translations } from "@/lib/translations";
 
 
 import { Button } from "@/components/ui/button";
@@ -68,7 +69,6 @@ import {
   Split,
   Bot,
   Mail,
-  Languages,
 } from "lucide-react";
 
 const humanizerFormSchema = z.object({
@@ -131,26 +131,17 @@ const styleOptions = [
 
 const emailToneOptions = ['Professional', 'Casual', 'Friendly', 'Formal'] as const;
 
-const languageOptions = [
-    { value: 'en', label: 'English' },
-    { value: 'es', label: 'Spanish' },
-    { value: 'fr', label: 'French' },
-    { value: 'de', label: 'German' },
-    { value: 'zh', label: 'Mandarin' },
-    { value: 'hi', label: 'Hindi' },
-];
-
 const extraFeatures = [
-    { id: 'removeAITone', label: 'Remove AI Tone', icon: BrainCircuit },
-    { id: 'creativeEnhancement', label: 'Creative Enhancement', icon: Sparkles },
-    { id: 'simplifyComplexText', label: 'Simplify Complex Text', icon: Book },
-    { id: 'professionalRewrite', label: 'Professional Rewrite', icon: Briefcase },
-    { id: 'seoRewrite', label: 'SEO Rewrite', icon: Globe },
-    { id: 'grammarCheck', label: 'Grammar Check', icon: SpellCheck },
-    { id: 'toneAdjustment', label: 'Tone Adjustment', icon: Smile },
-    { id: 'sentenceBySentence', label: 'Sentence-by-sentence Rewrite', icon: Split },
-    { id: 'paraphrasedVersions', label: 'Paraphrased Versions', icon: Repeat },
-    { id: 'multipleVariations', label: 'Multiple Variations', icon: CopyPlus },
+    { id: 'removeAITone', labelKey: 'removeAITone', icon: BrainCircuit },
+    { id: 'creativeEnhancement', labelKey: 'creativeEnhancement', icon: Sparkles },
+    { id: 'simplifyComplexText', labelKey: 'simplifyComplexText', icon: Book },
+    { id: 'professionalRewrite', labelKey: 'professionalRewrite', icon: Briefcase },
+    { id: 'seoRewrite', labelKey: 'seoRewrite', icon: Globe },
+    { id: 'grammarCheck', labelKey: 'grammarCheck', icon: SpellCheck },
+    { id: 'toneAdjustment', labelKey: 'toneAdjustment', icon: Smile },
+    { id: 'sentenceBySentence', labelKey: 'sentenceBySentence', icon: Split },
+    { id: 'paraphrasedVersions', labelKey: 'paraphrasedVersions', icon: Repeat },
+    { id: 'multipleVariations', labelKey: 'multipleVariations', icon: CopyPlus },
 ] as const;
 
 export function HumanizerForm() {
@@ -167,6 +158,7 @@ export function HumanizerForm() {
     const [activeFeatureTab, setActiveFeatureTab] = useState("humanizer");
 
     const lang = searchParams.get('lang') || 'en';
+    const t = translations[lang]?.humanizerForm || translations['en'].humanizerForm;
   
     const humanizerForm = useForm<HumanizerFormValues>({
       resolver: zodResolver(humanizerFormSchema),
@@ -254,7 +246,7 @@ export function HumanizerForm() {
     const handleCopy = () => {
       if (!activeContent) return;
       navigator.clipboard.writeText(activeContent);
-      toast({ title: "Copied to clipboard!" });
+      toast({ title: t.copied });
     };
   
     const handleDownload = () => {
@@ -276,8 +268,8 @@ export function HumanizerForm() {
                 <Tabs defaultValue="humanizer" onValueChange={setActiveFeatureTab} className="w-full">
                     <CardHeader>
                         <TabsList className="grid w-full grid-cols-2">
-                            <TabsTrigger value="humanizer">Humanizer</TabsTrigger>
-                            <TabsTrigger value="email">Write Email</TabsTrigger>
+                            <TabsTrigger value="humanizer">{t.humanizerTab}</TabsTrigger>
+                            <TabsTrigger value="email">{t.emailTab}</TabsTrigger>
                         </TabsList>
                     </CardHeader>
                     <TabsContent value="humanizer">
@@ -289,10 +281,10 @@ export function HumanizerForm() {
                                     name="text"
                                     render={({ field }) => (
                                     <FormItem className="flex flex-1 flex-col">
-                                        <FormLabel>Your Text</FormLabel>
+                                        <FormLabel>{t.yourText}</FormLabel>
                                         <FormControl>
                                         <Textarea
-                                            placeholder="Humanize this text with perfect originality, natural flow, and human emotion while keeping the meaning the same..."
+                                            placeholder={t.humanizerPlaceholder}
                                             className="flex-1 resize-none min-h-[150px]"
                                             {...field}
                                         />
@@ -307,20 +299,20 @@ export function HumanizerForm() {
                                     name="style"
                                     render={({ field }) => (
                                         <FormItem>
-                                        <FormLabel>Style</FormLabel>
+                                        <FormLabel>{t.style}</FormLabel>
                                         <Select
                                             onValueChange={field.onChange}
                                             defaultValue={field.value}
                                         >
                                             <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Select a style" />
+                                                <SelectValue placeholder={t.selectStyle} />
                                             </SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
                                             {styleOptions.map((style) => (
                                                 <SelectItem key={style} value={style}>
-                                                {style}
+                                                 {t.styleOptions[style as keyof typeof t.styleOptions]}
                                                 </SelectItem>
                                             ))}
                                             </SelectContent>
@@ -333,7 +325,7 @@ export function HumanizerForm() {
                                         name="length"
                                         render={({ field }) => (
                                             <FormItem className="space-y-3">
-                                            <FormLabel>Length</FormLabel>
+                                            <FormLabel>{t.length}</FormLabel>
                                             <FormControl>
                                                 <RadioGroup
                                                 onValueChange={field.onChange}
@@ -344,19 +336,19 @@ export function HumanizerForm() {
                                                     <FormControl>
                                                     <RadioGroupItem value="shorter" />
                                                     </FormControl>
-                                                    <FormLabel className="font-normal">Shorter</FormLabel>
+                                                    <FormLabel className="font-normal">{t.lengthOptions.shorter}</FormLabel>
                                                 </FormItem>
                                                 <FormItem className="flex items-center space-x-2 space-y-0">
                                                     <FormControl>
                                                     <RadioGroupItem value="same" />
                                                     </FormControl>
-                                                    <FormLabel className="font-normal">Same</FormLabel>
+                                                    <FormLabel className="font-normal">{t.lengthOptions.same}</FormLabel>
                                                 </FormItem>
                                                 <FormItem className="flex items-center space-x-2 space-y-0">
                                                     <FormControl>
                                                     <RadioGroupItem value="longer" />
                                                     </FormControl>
-                                                    <FormLabel className="font-normal">Longer</FormLabel>
+                                                    <FormLabel className="font-normal">{t.lengthOptions.longer}</FormLabel>
                                                 </FormItem>
                                                 </RadioGroup>
                                             </FormControl>
@@ -371,7 +363,7 @@ export function HumanizerForm() {
                                     name="creativity"
                                     render={({ field: { value, onChange } }) => (
                                         <FormItem>
-                                        <FormLabel>Creativity: {value}</FormLabel>
+                                        <FormLabel>{t.creativity}: {value}</FormLabel>
                                         <FormControl>
                                             <Slider
                                             value={[value]}
@@ -388,7 +380,7 @@ export function HumanizerForm() {
                                     name="tone"
                                     render={({ field: { value, onChange } }) => (
                                         <FormItem>
-                                        <FormLabel>Tone: {value}</FormLabel>
+                                        <FormLabel>{t.tone}: {value}</FormLabel>
                                         <FormControl>
                                             <Slider
                                             value={[value]}
@@ -404,7 +396,7 @@ export function HumanizerForm() {
                                 <Accordion type="single" collapsible>
                                     <AccordionItem value="extra-features">
                                     <AccordionTrigger className="text-sm font-medium">
-                                        Extra Features
+                                        {t.extraFeatures}
                                     </AccordionTrigger>
                                     <AccordionContent className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
                                         {extraFeatures.map((feature) => (
@@ -423,7 +415,7 @@ export function HumanizerForm() {
                                                 <div className="space-y-1 leading-none">
                                                 <FormLabel className="flex items-center gap-2">
                                                     <feature.icon className="h-4 w-4" />
-                                                    {feature.label}
+                                                    {t.extraFeaturesOptions[feature.labelKey as keyof typeof t.extraFeaturesOptions]}
                                                 </FormLabel>
                                                 </div>
                                             </FormItem>
@@ -436,7 +428,7 @@ export function HumanizerForm() {
                                 </CardContent>
                                 <CardFooter>
                                     <Button type="submit" className="w-full" disabled={isPending}>
-                                        {isPending ? "Humanizing..." : "Humanize Text"}
+                                        {isPending ? t.humanizing : t.humanizeText}
                                     </Button>
                                 </CardFooter>
                             </form>
@@ -451,9 +443,9 @@ export function HumanizerForm() {
                                         name="topic"
                                         render={({ field }) => (
                                             <FormItem>
-                                                <FormLabel>Topic</FormLabel>
+                                                <FormLabel>{t.email.topic}</FormLabel>
                                                 <FormControl>
-                                                    <Input placeholder="e.g., Follow-up on our meeting" {...field} />
+                                                    <Input placeholder={t.email.topicPlaceholder} {...field} />
                                                 </FormControl>
                                                 <FormMessage />
                                             </FormItem>
@@ -464,9 +456,9 @@ export function HumanizerForm() {
                                         name="recipient"
                                         render={({ field }) => (
                                             <FormItem>
-                                                <FormLabel>Recipient</FormLabel>
+                                                <FormLabel>{t.email.recipient}</FormLabel>
                                                 <FormControl>
-                                                    <Input placeholder="e.g., A potential client" {...field} />
+                                                    <Input placeholder={t.email.recipientPlaceholder} {...field} />
                                                 </FormControl>
                                                 <FormMessage />
                                             </FormItem>
@@ -477,17 +469,17 @@ export function HumanizerForm() {
                                         name="tone"
                                         render={({ field }) => (
                                             <FormItem>
-                                            <FormLabel>Tone</FormLabel>
+                                            <FormLabel>{t.tone}</FormLabel>
                                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                                                 <FormControl>
                                                 <SelectTrigger>
-                                                    <SelectValue placeholder="Select a tone" />
+                                                    <SelectValue placeholder={t.email.selectTone} />
                                                 </SelectTrigger>
                                                 </FormControl>
                                                 <SelectContent>
                                                 {emailToneOptions.map((tone) => (
                                                     <SelectItem key={tone} value={tone}>
-                                                    {tone}
+                                                     {t.email.toneOptions[tone as keyof typeof t.email.toneOptions]}
                                                     </SelectItem>
                                                 ))}
                                                 </SelectContent>
@@ -498,7 +490,7 @@ export function HumanizerForm() {
                                 </CardContent>
                                 <CardFooter>
                                     <Button type="submit" className="w-full" disabled={isPending}>
-                                        {isPending ? "Writing..." : "Write Email"}
+                                        {isPending ? t.email.writing : t.email.writeEmail}
                                     </Button>
                                 </CardFooter>
                             </form>
@@ -509,9 +501,9 @@ export function HumanizerForm() {
             <Card>
                 <CardHeader className="flex-row items-center justify-between">
                 <div>
-                    <CardTitle className="font-headline">Output</CardTitle>
+                    <CardTitle className="font-headline">{t.output.title}</CardTitle>
                     <CardDescription>
-                    Your generated text will appear here.
+                    {t.output.description}
                     </CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
@@ -532,9 +524,9 @@ export function HumanizerForm() {
                         onValueChange={setActiveOutputTab}
                     >
                         <TabsList className="grid w-full grid-cols-3">
-                        <TabsTrigger value="humanized">Humanized</TabsTrigger>
-                        <TabsTrigger value="simplified">Simplified</TabsTrigger>
-                        <TabsTrigger value="professional">Professional</TabsTrigger>
+                        <TabsTrigger value="humanized">{t.output.tabs.humanized}</TabsTrigger>
+                        <TabsTrigger value="simplified">{t.output.tabs.simplified}</TabsTrigger>
+                        <TabsTrigger value="professional">{t.output.tabs.professional}</TabsTrigger>
                         </TabsList>
                         <div className="mt-4 min-h-[400px] rounded-md border bg-muted/50 p-4">
                         {isPending ? (
@@ -548,13 +540,13 @@ export function HumanizerForm() {
                         ) : (
                             <>
                                 <TabsContent value="humanized" className="mt-0">
-                                    {outputs.humanized || <OutputPlaceholder type="humanizer" />}
+                                    {outputs.humanized || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer}/>}
                                 </TabsContent>
                                 <TabsContent value="simplified" className="mt-0">
-                                    {outputs.simplified || <OutputPlaceholder type="humanizer" />}
+                                    {outputs.simplified || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer} />}
                                 </TabsContent>
                                 <TabsContent value="professional" className="mt-0">
-                                    {outputs.professional || <OutputPlaceholder type="humanizer" />}
+                                    {outputs.professional || <OutputPlaceholder type="humanizer" text={t.output.placeholder.humanizer} />}
                                 </TabsContent>
                             </>
                         )}
@@ -571,7 +563,7 @@ export function HumanizerForm() {
                                 <Skeleton className="h-4 w-3/4" />
                             </div>
                         ) : (
-                           outputs.email || <OutputPlaceholder type="email" />
+                           outputs.email || <OutputPlaceholder type="email" text={t.output.placeholder.email} />
                         )}
                     </div>
                 )}
@@ -581,19 +573,19 @@ export function HumanizerForm() {
     );
   }
   
-  function OutputPlaceholder({ type }: { type: 'humanizer' | 'email' }) {
+  function OutputPlaceholder({ type, text }: { type: 'humanizer' | 'email', text: string }) {
       if (type === 'email') {
         return (
             <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
                 <Mail className="h-12 w-12 mb-4"/>
-                <p className="text-sm">Your generated email will appear here once you provide the details.</p>
+                <p className="text-sm">{text}</p>
             </div>
         )
       }
       return (
           <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
               <Bot className="h-12 w-12 mb-4"/>
-              <p className="text-sm">Your generated text will appear here once you humanize your input.</p>
+              <p className="text-sm">{text}</p>
           </div>
       )
   }

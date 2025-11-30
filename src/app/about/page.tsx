@@ -1,7 +1,6 @@
 
 'use client';
 
-import Header from '@/components/header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
@@ -13,9 +12,7 @@ export default function AboutPage() {
   const t = translations[lang]?.about || translations['en'].about;
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
-      <Header />
-      <main className="flex-1 p-4 md:p-6 lg:p-8">
+    <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-4xl space-y-12">
             <div className="text-center">
                 <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -85,8 +82,5 @@ export default function AboutPage() {
             </div>
         </div>
       </main>
-    </div>
   );
 }
-
-    

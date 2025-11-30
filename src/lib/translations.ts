@@ -2,6 +2,86 @@
 
 type Translations = {
     [key: string]: {
+        nav: {
+            home: string;
+            about: string;
+            contact: string;
+            privacy: string;
+            terms: string;
+            info: string;
+        },
+        humanizerForm: {
+            humanizerTab: string;
+            emailTab: string;
+            yourText: string;
+            humanizerPlaceholder: string;
+            style: string;
+            selectStyle: string;
+            styleOptions: {
+                "Human Casual": string;
+                "Professional": string;
+                "Academic": string;
+                "Creative": string;
+                "Story-like": string;
+                "Ultra Humanized": string;
+                "SEO-friendly": string;
+                "Simple English": string;
+                "Kid-friendly": string;
+                "Expert tone": string;
+            },
+            length: string;
+            lengthOptions: {
+                shorter: string;
+                same: string;
+                longer: string;
+            },
+            creativity: string;
+            tone: string;
+            extraFeatures: string;
+            extraFeaturesOptions: {
+                removeAITone: string;
+                creativeEnhancement: string;
+                simplifyComplexText: string;
+                professionalRewrite: string;
+                seoRewrite: string;
+                grammarCheck: string;
+                toneAdjustment: string;
+                sentenceBySentence: string;
+                paraphrasedVersions: string;
+                multipleVariations: string;
+            },
+            humanizing: string;
+            humanizeText: string;
+            email: {
+                topic: string;
+                topicPlaceholder: string;
+                recipient: string;
+                recipientPlaceholder: string;
+                selectTone: string;
+                toneOptions: {
+                    Professional: string;
+                    Casual: string;
+                    Friendly: string;
+                    Formal: string;
+                },
+                writing: string;
+                writeEmail: string;
+            },
+            output: {
+                title: string;
+                description: string;
+                tabs: {
+                    humanized: string;
+                    simplified: string;
+                    professional: string;
+                },
+                placeholder: {
+                    humanizer: string;
+                    email: string;
+                }
+            },
+            copied: string;
+        },
         about: {
             title: string;
             subtitle: string;
@@ -61,6 +141,86 @@ type Translations = {
 
 export const translations: Translations = {
     en: {
+        nav: {
+            home: "Home",
+            about: "About",
+            contact: "Contact",
+            privacy: "Privacy",
+            terms: "Terms",
+            info: "Info",
+        },
+        humanizerForm: {
+            humanizerTab: "Humanizer",
+            emailTab: "Write Email",
+            yourText: "Your Text",
+            humanizerPlaceholder: "Humanize this text with perfect originality, natural flow, and human emotion while keeping the meaning the same...",
+            style: "Style",
+            selectStyle: "Select a style",
+            styleOptions: {
+                "Human Casual": "Human Casual",
+                "Professional": "Professional",
+                "Academic": "Academic",
+                "Creative": "Creative",
+                "Story-like": "Story-like",
+                "Ultra Humanized": "Ultra Humanized",
+                "SEO-friendly": "SEO-friendly",
+                "Simple English": "Simple English",
+                "Kid-friendly": "Kid-friendly",
+                "Expert tone": "Expert tone",
+            },
+            length: "Length",
+            lengthOptions: {
+                shorter: "Shorter",
+                same: "Same",
+                longer: "Longer",
+            },
+            creativity: "Creativity",
+            tone: "Tone",
+            extraFeatures: "Extra Features",
+            extraFeaturesOptions: {
+                removeAITone: "Remove AI Tone",
+                creativeEnhancement: "Creative Enhancement",
+                simplifyComplexText: "Simplify Complex Text",
+                professionalRewrite: "Professional Rewrite",
+                seoRewrite: "SEO Rewrite",
+                grammarCheck: "Grammar Check",
+                toneAdjustment: "Tone Adjustment",
+                sentenceBySentence: "Sentence-by-sentence Rewrite",
+                paraphrasedVersions: "Paraphrased Versions",
+                multipleVariations: "Multiple Variations",
+            },
+            humanizing: "Humanizing...",
+            humanizeText: "Humanize Text",
+            email: {
+                topic: "Topic",
+                topicPlaceholder: "e.g., Follow-up on our meeting",
+                recipient: "Recipient",
+                recipientPlaceholder: "e.g., A potential client",
+                selectTone: "Select a tone",
+                toneOptions: {
+                    Professional: "Professional",
+                    Casual: "Casual",
+                    Friendly: "Friendly",
+                    Formal: "Formal",
+                },
+                writing: "Writing...",
+                writeEmail: "Write Email",
+            },
+            output: {
+                title: "Output",
+                description: "Your generated text will appear here.",
+                tabs: {
+                    humanized: "Humanized",
+                    simplified: "Simplified",
+                    professional: "Professional",
+                },
+                placeholder: {
+                    humanizer: "Your generated text will appear here once you humanize your input.",
+                    email: "Your generated email will appear here once you provide the details.",
+                },
+            },
+            copied: "Copied to clipboard!",
+        },
         about: {
             title: "About AI Humanizer Pro",
             subtitle: "Your trusted partner for creating natural, human-like content with guaranteed originality and clarity.",
@@ -166,6 +326,86 @@ export const translations: Translations = {
         }
     },
     es: {
+        nav: {
+            home: "Inicio",
+            about: "Acerca de",
+            contact: "Contacto",
+            privacy: "Privacidad",
+            terms: "Términos",
+            info: "Información",
+        },
+        humanizerForm: {
+            humanizerTab: "Humanizador",
+            emailTab: "Escribir Correo",
+            yourText: "Tu Texto",
+            humanizerPlaceholder: "Humaniza este texto con perfecta originalidad, flujo natural y emoción humana manteniendo el mismo significado...",
+            style: "Estilo",
+            selectStyle: "Selecciona un estilo",
+            styleOptions: {
+                "Human Casual": "Humano Casual",
+                "Professional": "Profesional",
+                "Academic": "Académico",
+                "Creative": "Creativo",
+                "Story-like": "Como un cuento",
+                "Ultra Humanized": "Ultra Humanizado",
+                "SEO-friendly": "Amigable para SEO",
+                "Simple English": "Inglés Simple",
+                "Kid-friendly": "Apto para niños",
+                "Expert tone": "Tono experto",
+            },
+            length: "Longitud",
+            lengthOptions: {
+                shorter: "Más corto",
+                same: "Igual",
+                longer: "Más largo",
+            },
+            creativity: "Creatividad",
+            tone: "Tono",
+            extraFeatures: "Funciones Adicionales",
+            extraFeaturesOptions: {
+                removeAITone: "Eliminar Tono de IA",
+                creativeEnhancement: "Mejora Creativa",
+                simplifyComplexText: "Simplificar Texto Complejo",
+                professionalRewrite: "Reescritura Profesional",
+                seoRewrite: "Reescritura SEO",
+                grammarCheck: "Revisión Gramatical",
+                toneAdjustment: "Ajuste de Tono",
+                sentenceBySentence: "Reescritura oración por oración",
+                paraphrasedVersions: "Versiones Parafraseadas",
+                multipleVariations: "Múltiples Variaciones",
+            },
+            humanizing: "Humanizando...",
+            humanizeText: "Humanizar Texto",
+            email: {
+                topic: "Tema",
+                topicPlaceholder: "Ej: Seguimiento de nuestra reunión",
+                recipient: "Destinatario",
+                recipientPlaceholder: "Ej: Un cliente potencial",
+                selectTone: "Selecciona un tono",
+                toneOptions: {
+                    Professional: "Profesional",
+                    Casual: "Casual",
+                    Friendly: "Amigable",
+                    Formal: "Formal",
+                },
+                writing: "Escribiendo...",
+                writeEmail: "Escribir Correo",
+            },
+            output: {
+                title: "Resultado",
+                description: "Tu texto generado aparecerá aquí.",
+                tabs: {
+                    humanized: "Humanizado",
+                    simplified: "Simplificado",
+                    professional: "Profesional",
+                },
+                placeholder: {
+                    humanizer: "Tu texto generado aparecerá aquí una vez que humanices tu entrada.",
+                    email: "Tu correo generado aparecerá aquí una vez que proporciones los detalles.",
+                },
+            },
+            copied: "¡Copiado al portapapeles!",
+        },
         about: {
             title: "Acerca de AI Humanizer Pro",
             subtitle: "Su socio de confianza para crear contenido natural y similar al humano con originalidad y claridad garantizadas.",
@@ -271,6 +511,86 @@ export const translations: Translations = {
         }
     },
     fr: {
+        nav: {
+            home: "Accueil",
+            about: "À propos",
+            contact: "Contact",
+            privacy: "Confidentialité",
+            terms: "Termes",
+            info: "Infos",
+        },
+        humanizerForm: {
+            humanizerTab: "Humaniseur",
+            emailTab: "Écrire un e-mail",
+            yourText: "Votre Texte",
+            humanizerPlaceholder: "Humanisez ce texte avec une originalité parfaite, un flux naturel et une émotion humaine tout en gardant le même sens...",
+            style: "Style",
+            selectStyle: "Sélectionnez un style",
+            styleOptions: {
+                "Human Casual": "Humain décontracté",
+                "Professional": "Professionnel",
+                "Academic": "Académique",
+                "Creative": "Créatif",
+                "Story-like": "Comme une histoire",
+                "Ultra Humanized": "Ultra Humanisé",
+                "SEO-friendly": "Adapté au SEO",
+                "Simple English": "Anglais simple",
+                "Kid-friendly": "Adapté aux enfants",
+                "Expert tone": "Ton d'expert",
+            },
+            length: "Longueur",
+            lengthOptions: {
+                shorter: "Plus court",
+                same: "Identique",
+                longer: "Plus long",
+            },
+            creativity: "Créativité",
+            tone: "Ton",
+            extraFeatures: "Fonctionnalités supplémentaires",
+            extraFeaturesOptions: {
+                removeAITone: "Supprimer le ton de l'IA",
+                creativeEnhancement: "Amélioration créative",
+                simplifyComplexText: "Simplifier le texte complexe",
+                professionalRewrite: "Réécriture professionnelle",
+                seoRewrite: "Réécriture SEO",
+                grammarCheck: "Vérification grammaticale",
+                toneAdjustment: "Ajustement du ton",
+                sentenceBySentence: "Réécriture phrase par phrase",
+                paraphrasedVersions: "Versions paraphrasées",
+                multipleVariations: "Variations multiples",
+            },
+            humanizing: "Humanisation...",
+            humanizeText: "Humaniser le texte",
+            email: {
+                topic: "Sujet",
+                topicPlaceholder: "Ex: Suivi de notre réunion",
+                recipient: "Destinataire",
+                recipientPlaceholder: "Ex: Un client potentiel",
+                selectTone: "Sélectionnez un ton",
+                toneOptions: {
+                    Professional: "Professionnel",
+                    Casual: "Décontracté",
+                    Friendly: "Amical",
+                    Formal: "Formel",
+                },
+                writing: "Rédaction...",
+                writeEmail: "Écrire un e-mail",
+            },
+            output: {
+                title: "Sortie",
+                description: "Votre texte généré apparaîtra ici.",
+                tabs: {
+                    humanized: "Humanisé",
+                    simplified: "Simplifié",
+                    professional: "Professionnel",
+                },
+                placeholder: {
+                    humanizer: "Votre texte généré apparaîtra ici une fois que vous aurez humanisé votre saisie.",
+                    email: "Votre e-mail généré apparaîtra ici une fois que vous aurez fourni les détails.",
+                },
+            },
+            copied: "Copié dans le presse-papiers !",
+        },
         about: {
             title: "À propos de AI Humanizer Pro",
             subtitle: "Votre partenaire de confiance pour créer un contenu naturel et humain avec une originalité et une clarté garanties.",
@@ -349,7 +669,7 @@ export const translations: Translations = {
             subtitle: "Votre vie privée est notre priorité.",
             lastUpdated: "Dernière Mise à Jour",
             sections: [
-                { title: "Informations que nous collectons", points: ["Texte soumis pour humanisation ou vérification de plagiat.", "Données d'utilisation de base comme les informations sur l'appareil et le type de navigateur.", "Informations facultatives si vous nous contactez (nom, email).", "⚠️ Nous ne stockons PAS et ne sauvegardons PAS votre contenu de manière permanente."] },
+                { title: "Informations que nous collectons", points: ["Texte soumis pour humanisation ou vérification de plagiat.", "Données d'utilisation de base comme les informations sur l'appareil et le type de navigateur.", "Informations facultatives if vous nous contactez (nom, email).", "⚠️ Nous ne stockons PAS et ne sauvegardons PAS votre contenu de manière permanente."] },
                 { title: "Comment nous utilisons vos informations", points: ["Pour fournir et améliorer nos services d'IA.", "Pour améliorer l'expérience utilisateur et prévenir les abus.", "Pour répondre aux demandes de support.", "Nous ne vendons jamais vos données."] },
                 { title: "Traitement des textes et documents", points: ["Votre texte est traité temporairement pour la tâche.", "Il n'est pas stocké de manière permanente ni partagé avec des tiers.", "Le contenu est automatiquement supprimé après l'achèvement de la tâche."] },
                 { title: "Cookies", points: ["Nous utilisons des cookies essentiels pour les fonctions du site web.", "Les cookies analytiques nous aident à améliorer l'expérience utilisateur.", "Vous pouvez désactiver les cookies dans votre navigateur à tout moment."] },
@@ -376,6 +696,86 @@ export const translations: Translations = {
         }
     },
     de: {
+        nav: {
+            home: "Startseite",
+            about: "Über uns",
+            contact: "Kontakt",
+            privacy: "Datenschutz",
+            terms: "AGB",
+            info: "Info",
+        },
+        humanizerForm: {
+            humanizerTab: "Humanizer",
+            emailTab: "E-Mail schreiben",
+            yourText: "Ihr Text",
+            humanizerPlaceholder: "Humanisieren Sie diesen Text mit perfekter Originalität, natürlichem Fluss und menschlicher Emotion, während die Bedeutung erhalten bleibt...",
+            style: "Stil",
+            selectStyle: "Wählen Sie einen Stil",
+            styleOptions: {
+                "Human Casual": "Menschlich Lässig",
+                "Professional": "Professionell",
+                "Academic": "Akademisch",
+                "Creative": "Kreativ",
+                "Story-like": "Geschichtenartig",
+                "Ultra Humanized": "Ultra Humanisiert",
+                "SEO-friendly": "SEO-freundlich",
+                "Simple English": "Einfaches Englisch",
+                "Kid-friendly": "Kinderfreundlich",
+                "Expert tone": "Experten-Ton",
+            },
+            length: "Länge",
+            lengthOptions: {
+                shorter: "Kürzer",
+                same: "Gleich",
+                longer: "Länger",
+            },
+            creativity: "Kreativität",
+            tone: "Ton",
+            extraFeatures: "Zusätzliche Funktionen",
+            extraFeaturesOptions: {
+                removeAITone: "KI-Ton entfernen",
+                creativeEnhancement: "Kreative Verbesserung",
+                simplifyComplexText: "Komplexen Text vereinfachen",
+                professionalRewrite: "Professionelle Umschreibung",
+                seoRewrite: "SEO-Umschreibung",
+                grammarCheck: "Grammatikprüfung",
+                toneAdjustment: "Tonanpassung",
+                sentenceBySentence: "Satz-für-Satz-Umschreibung",
+                paraphrasedVersions: "Paraphrasierte Versionen",
+                multipleVariations: "Mehrere Variationen",
+            },
+            humanizing: "Humanisiere...",
+            humanizeText: "Text humanisieren",
+            email: {
+                topic: "Betreff",
+                topicPlaceholder: "z.B. Nachbereitung unseres Meetings",
+                recipient: "Empfänger",
+                recipientPlaceholder: "z.B. Ein potenzieller Kunde",
+                selectTone: "Wählen Sie einen Ton",
+                toneOptions: {
+                    Professional: "Professionell",
+                    Casual: "Locker",
+                    Friendly: "Freundlich",
+                    Formal: "Formell",
+                },
+                writing: "Schreibe...",
+                writeEmail: "E-Mail schreiben",
+            },
+            output: {
+                title: "Ausgabe",
+                description: "Ihr generierter Text wird hier angezeigt.",
+                tabs: {
+                    humanized: "Humanisiert",
+                    simplified: "Vereinfacht",
+                    professional: "Professionell",
+                },
+                placeholder: {
+                    humanizer: "Ihr generierter Text wird hier angezeigt, sobald Sie Ihre Eingabe humanisiert haben.",
+                    email: "Ihre generierte E-Mail wird hier angezeigt, sobald Sie die Details angegeben haben.",
+                },
+            },
+            copied: "In die Zwischenablage kopiert!",
+        },
         about: {
             title: "Über AI Humanizer Pro",
             subtitle: "Ihr vertrauenswürdiger Partner für die Erstellung natürlicher, menschenähnlicher Inhalte mit garantierter Originalität und Klarheit.",
@@ -481,6 +881,86 @@ export const translations: Translations = {
         }
     },
     zh: {
+        nav: {
+            home: "首页",
+            about: "关于",
+            contact: "联系",
+            privacy: "隐私",
+            terms: "条款",
+            info: "信息",
+        },
+        humanizerForm: {
+            humanizerTab: "人性化工具",
+            emailTab: "写邮件",
+            yourText: "您的文本",
+            humanizerPlaceholder: "以完美的原创性、自然的流程和人类情感来人性化这段文字，同时保持意思不变...",
+            style: "风格",
+            selectStyle: "选择一种风格",
+            styleOptions: {
+                "Human Casual": "人类休闲",
+                "Professional": "专业的",
+                "Academic": "学术的",
+                "Creative": "有创造力的",
+                "Story-like": "故事般的",
+                "Ultra Humanized": "超人性化",
+                "SEO-friendly": "SEO友好",
+                "Simple English": "简单英语",
+                "Kid-friendly": "儿童友好",
+                "Expert tone": "专家口吻",
+            },
+            length: "长度",
+            lengthOptions: {
+                shorter: "更短",
+                same: "相同",
+                longer: "更长",
+            },
+            creativity: "创造力",
+            tone: "语气",
+            extraFeatures: "额外功能",
+            extraFeaturesOptions: {
+                removeAITone: "去除AI语气",
+                creativeEnhancement: "创意增强",
+                simplifyComplexText: "简化复杂文本",
+                professionalRewrite: "专业改写",
+                seoRewrite: "SEO改写",
+                grammarCheck: "语法检查",
+                toneAdjustment: "语气调整",
+                sentenceBySentence: "逐句改写",
+                paraphrasedVersions: "释义版本",
+                multipleVariations: "多种变体",
+            },
+            humanizing: "正在人性化...",
+            humanizeText: "人性化文本",
+            email: {
+                topic: "主题",
+                topicPlaceholder: "例如：关于我们会议的后续",
+                recipient: "收件人",
+                recipientPlaceholder: "例如：潜在客户",
+                selectTone: "选择一种语气",
+                toneOptions: {
+                    Professional: "专业的",
+                    Casual: "休闲的",
+                    Friendly: "友好的",
+                    Formal: "正式的",
+                },
+                writing: "正在写作...",
+                writeEmail: "写邮件",
+            },
+            output: {
+                title: "输出",
+                description: "您生成的文本将出现在这里。",
+                tabs: {
+                    humanized: "人性化",
+                    simplified: "简化",
+                    professional: "专业的",
+                },
+                placeholder: {
+                    humanizer: "在您人性化输入后，您生成的文本将出现在这里。",
+                    email: "在您提供详细信息后，您生成的电子邮件将出现在这里。",
+                },
+            },
+            copied: "已复制到剪贴板！",
+        },
         about: {
             title: "关于 AI Humanizer Pro",
             subtitle: "您值得信赖的合作伙伴，可创建自然、类人的内容，并保证原创性和清晰度。",
@@ -586,6 +1066,86 @@ export const translations: Translations = {
         }
     },
     hi: {
+        nav: {
+            home: "होम",
+            about: "हमारे बारे में",
+            contact: "संपर्क",
+            privacy: "गोपनीयता",
+            terms: "शर्तें",
+            info: "जानकारी",
+        },
+        humanizerForm: {
+            humanizerTab: "ह्यूमनाइज़र",
+            emailTab: "ईमेल लिखें",
+            yourText: "आपका टेक्स्ट",
+            humanizerPlaceholder: "इस टेक्स्ट को उत्तम मौलिकता, प्राकृतिक प्रवाह और मानवीय भावनाओं के साथ मानवकृत करें, जबकि अर्थ वही बना रहे...",
+            style: "शैली",
+            selectStyle: "एक शैली चुनें",
+            styleOptions: {
+                "Human Casual": "मानव आरामदायक",
+                "Professional": "पेशेवर",
+                "Academic": "अकादमिक",
+                "Creative": "रचनात्मक",
+                "Story-like": "कहानी जैसा",
+                "Ultra Humanized": "अल्ट्रा मानवकृत",
+                "SEO-friendly": "एसईओ-अनुकूल",
+                "Simple English": "सरल अंग्रेजी",
+                "Kid-friendly": "बच्चों के अनुकूल",
+                "Expert tone": "विशेषज्ञ टोन",
+            },
+            length: "लंबाई",
+            lengthOptions: {
+                shorter: "छोटा",
+                same: "समान",
+                longer: "लंबा",
+            },
+            creativity: "रचनात्मकता",
+            tone: "टोन",
+            extraFeatures: "अतिरिक्त सुविधाएँ",
+            extraFeaturesOptions: {
+                removeAITone: "एआई टोन हटाएं",
+                creativeEnhancement: "रचनात्मक वृद्धि",
+                simplifyComplexText: "जटिल पाठ को सरल बनाएं",
+                professionalRewrite: "पेशेवर पुनर्लेखन",
+                seoRewrite: "एसईओ पुनर्लेखन",
+                grammarCheck: "व्याकरण जांच",
+                toneAdjustment: "टोन समायोजन",
+                sentenceBySentence: "वाक्य-दर-वाक्य पुनर्लेखन",
+                paraphrasedVersions: "पुनर्निर्मित संस्करण",
+                multipleVariations: "एकाधिक विविधताएं",
+            },
+            humanizing: "मानवकृत हो रहा है...",
+            humanizeText: "टेक्स्ट को मानवकृत करें",
+            email: {
+                topic: "विषय",
+                topicPlaceholder: "जैसे, हमारी बैठक पर अनुवर्ती",
+                recipient: "प्राप्तकर्ता",
+                recipientPlaceholder: "जैसे, एक संभावित ग्राहक",
+                selectTone: "एक टोन चुनें",
+                toneOptions: {
+                    Professional: "पेशेवर",
+                    Casual: "अनौपचारिक",
+                    Friendly: "मिलनसार",
+                    Formal: "औपचारिक",
+                },
+                writing: "लिख रहा है...",
+                writeEmail: "ईमेल लिखें",
+            },
+            output: {
+                title: "आउटपुट",
+                description: "आपका उत्पन्न टेक्स्ट यहाँ दिखाई देगा।",
+                tabs: {
+                    humanized: "मानवकृत",
+                    simplified: "सरलीकृत",
+                    professional: "पेशेवर",
+                },
+                placeholder: {
+                    humanizer: "आपके इनपुट को मानवकृत करने के बाद आपका उत्पन्न टेक्स्ट यहाँ दिखाई देगा।",
+                    email: "विवरण प्रदान करने के बाद आपका उत्पन्न ईमेल यहाँ दिखाई देगा।",
+                },
+            },
+            copied: "क्लिपबोर्ड पर कॉपी किया गया!",
+        },
         about: {
             title: "एआई ह्यूमनाइज़र प्रो के बारे में",
             subtitle: "प्राकृतिक, मानव-जैसा सामग्री बनाने के लिए आपका विश्वसनीय साथी, मौलिकता और स्पष्टता की गारंटी के साथ।",
@@ -656,7 +1216,7 @@ export const translations: Translations = {
                 { question: "मुझे चैटजीपीटी के बजाय इसका उपयोग क्यों करना चाहिए?", answer: "चैटजीपीटी शक्तिशाली है, लेकिन यह ऐसा टेक्स्ट बनाता है जो अभी भी एआई जैसा लगता है। हमारा ह्यूमनाइज़र विशेष रूप से प्राकृतिक मानवीय विविधताओं, भावनात्मक प्रवाह और वाक्य यादृच्छिकता के साथ टेक्स्ट को फिर से लिखने के लिए प्रशिक्षित है - जो इसे एआई डिटेक्टरों के लिए ज्ञेय बनाता है।" },
                 { question: "क्या चैटजीपीटी वही काम कर सकता है?", answer: "उन्नत संकेतों, बार-बार के प्रयासों और ठीक-ठाक आउटपुट के बिना नहीं। हमारा टूल इसे तुरंत करता है।" },
                 { question: "क्या ह्यूमनाइज़र अर्थ बदलता है?", answer: "नहीं। यह आपके मूल संदेश को बरकरार रखते हुए आपके टेक्स्ट को स्पष्ट रूप से फिर से लिखता है।" },
-                { question: "क्या यह एआई डिटेक्शन टूल पास करेगा?", answer: "हां, यह विशेष रूप से टेक्स्ट को ऐसा दिखाने के लिए डिज़ाइन किया गया है जैसे कि यह एक इंसान द्वारा लिखा गया था, जिससे डिटेक्शन सिस्टम को पास करने की संभावना बढ़ जाती है।" }
+                { question: "क्या यह एआई डिटेक्शन टool पास करेगा?", answer: "हां, यह विशेष रूप से टेक्स्ट को ऐसा दिखाने के लिए डिज़ाइन किया गया है जैसे कि यह एक इंसान द्वारा लिखा गया था, जिससे डिटेक्शन सिस्टम को पास करने की संभावना बढ़ जाती है।" }
             ]
         },
         privacy: {
@@ -679,7 +1239,7 @@ export const translations: Translations = {
             subtitle: "एआई ह्यूमनाइज़र प्रो में आपका स्वागत है। हमारी वेबसाइट या टूल का उपयोग करके, आप इन शर्तों से सहमत होते हैं।",
             termsSections: [
                 { title: "हमारी सेवा का उपयोग", content: "आप हमारी प्लेटफ़ॉर्म का जिम्मेदारी से उपयोग करने और अवैध गतिविधियों, अकादमिक कदाचार, या सिस्टम के दुरुपयोग के लिए नहीं करने के लिए सहमत हैं। हमारे उपकरण लेखन सुधार और शैक्षिक उद्देश्यों के लिए हैं।" },
-                { title: "सटीकता अस्वीकरण", content: "जबकि हमारे एआई उपकरण सटीकता के लिए प्रयास करते हैं, कोई भी उपकरण 100% सही नहीं होता है। परिणामों का उपयोग मार्गदर्शन के रूप में किया जाना चाहिए, न कि पूर्ण अधिकार के रूप में। आप अपने अंतिम आउटपुट को सत्यापित کرنے के लिए जिम्मेदार हैं।" },
+                { title: "सटीकता अस्वीकरण", content: "जबकि हमारे एआई उपकरण सटीकता के लिए प्रयास करते हैं, कोई भी उपकरण 100% सही नहीं होता है। परिणामों का उपयोग मार्गदर्शन के रूप में किया जाना चाहिए, न कि पूर्ण अधिकार के रूप में। आप अपने अंतिम आउटपुट को सत्यापित करने के लिए जिम्मेदार हैं।" },
                 { title: "बौद्धिक संपदा", content: "सभी सुविधाएँ, सामग्री, डिज़ाइन और कोड AI Humanizer Pro के हैं। उपयोगकर्ता बिना अनुमति के कॉपी, संशोधित या पुनर्वितरित नहीं कर सकते हैं।" },
                 { title: "दायित्व की सीमाएं", content: "हम सेवाओं के दुरुपयोग, गलत परिणामों से होने वाले नुकसान, या उपकरण के उपयोग से होने वाले अकादमिक/पेशेवर परिणामों के लिए जिम्मेदार नहीं हैं।" },
                 { title: "सदस्यता और बिलिंग", content: "यदि आप प्रीमियम योजनाओं का उपयोग करते हैं, तो भुगतान रद्द होने तक आवर्ती होते हैं। रिफंड प्लेटफ़ॉर्म नीति का पालन करते हैं। दुरुपयोग से खाता समाप्त हो सकता है।" },
@@ -691,5 +1251,3 @@ export const translations: Translations = {
         }
     }
 };
-
-    
