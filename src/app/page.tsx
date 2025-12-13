@@ -3,7 +3,7 @@ import { HumanizerForm } from '@/components/humanizer-form';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { CheckCircle, Zap, Bot, Brain, Users, Code, PenTool, Sparkles, ShieldCheck, Star, ChevronRight } from 'lucide-react';
+import { CheckCircle, Zap, Bot, Brain, Users, Code, PenTool, Sparkles, ShieldCheck, Star, ChevronRight, Mail } from 'lucide-react';
 
 const features = [
     {
@@ -102,8 +102,8 @@ export default function Home() {
             <HumanizerForm />
         </div>
 
-        <section id="why" className="max-w-5xl mx-auto px-4 py-12">
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <section id="why" className="max-w-6xl mx-auto px-4 py-12">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <Card>
                     <CardHeader className="flex flex-row items-center gap-3">
                         <CheckCircle className="w-6 h-6 text-primary" />
@@ -129,6 +129,15 @@ export default function Home() {
                     </CardHeader>
                     <CardContent>
                         <p className="text-muted-foreground text-sm">We humanize your text without losing context, accuracy, or style.</p>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader className="flex flex-row items-center gap-3">
+                        <Mail className="w-6 h-6 text-primary" />
+                        <CardTitle className="text-lg">Email Writing</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground text-sm">Craft professional or casual emails instantly for any situation.</p>
                     </CardContent>
                 </Card>
             </div>
