@@ -7,29 +7,38 @@ import { Suspense } from 'react';
 import Header from '@/components/header';
 
 const siteUrl = 'https://humanizer.all2ools.com';
+const canonicalUrl = 'https://all2ools.com/tools/ai-humanizer';
 const ogImage = `${siteUrl}/og-image.png`;
 
 export const metadata: Metadata = {
-  title: 'AI Humanizer – Humanize AI Text to Sound Human | Free AI Text Humanizer',
-  description: 'Use the best AI humanizer to convert AI text to human-like writing. Our AI text rewriting tool makes AI content sound natural and helps bypass AI detection.',
+  title: 'AI Humanizer - Free AI to Human Text Converter | All2ools',
+  description: 'Transform AI-generated text into natural human writing. Free AI humanizer bypasses detectors. No signup, unlimited use.',
+  keywords: ['ai humanizer', 'humanize ai text', 'bypass ai detector'],
+  robots: {
+    index: false,
+    follow: true,
+  },
+  alternates: {
+    canonical: canonicalUrl,
+  },
   openGraph: {
     type: 'website',
     url: siteUrl,
-    title: 'AI Humanizer – Rewrite Any AI Text to Sound Natural & Authentic',
-    description: 'Transform robotic AI-generated content into natural human language. This AI paraphraser rewrites text to avoid AI detection, making your content 100% human.',
+    title: 'Free AI Humanizer Tool',
+    description: 'Convert AI text to human writing instantly',
     images: [
       {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: 'AI Humanizer Pro - Rewrite Text Like a Human',
+        alt: 'AI Humanizer - Convert AI text to human writing',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Humanizer – Humanize ChatGPT & Gemini Text Instantly',
-    description: 'Make AI text human with our human writing generator. This undetectable writing tool improves clarity and removes AI tone for a natural, human writing style.',
+    title: 'AI Humanizer – Rewrite Any Text to Sound Natural',
+    description: 'Make text more human. Remove AI tone, paraphrase, rewrite professionally or simply. 100% natural output.',
     images: [ogImage],
   },
 };
