@@ -98,6 +98,10 @@ export default function Home() {
             </div>
         </section>
 
+        <div id="humanizer-form" className="p-4 md:p-6 lg:p-8">
+            <HumanizerForm />
+        </div>
+
         <section id="why" className="max-w-5xl mx-auto px-4 py-12">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <Card>
@@ -129,10 +133,6 @@ export default function Home() {
                 </Card>
             </div>
         </section>
-        
-        <div id="humanizer-form" className="p-4 md:p-6 lg:p-8">
-            <HumanizerForm />
-        </div>
 
         <section id="features" className="py-16 md:py-24 px-4 bg-muted/30">
             <div className="max-w-5xl mx-auto">
